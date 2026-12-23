@@ -101,23 +101,29 @@
       user-select: none; cursor: pointer;
     }
     .cinema-player video {
-      width: 100%; height: 100%; display: block;
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
     }
-    .fit-fill video { object-fit: fill; }
-    .fit-cover video { object-fit: cover; }
-    .fit-contain video { object-fit: contain; }
+    .fit-fill video { object-fit: fill; transform: scale(1.06); }
+    .fit-cover video { object-fit: cover; transform: scale(1.06); }
+    .fit-contain video { object-fit: contain; transform: scale(1); }
 
-    /* إزالة الخط الأسود الرفيع من اليسار بالكامل عند ملء الشاشة */
+    .cinema-player.is-fullscreen {
+      position: fixed !important; inset: 0 !important;
+      width: 100vw !important; height: 100vh !important;
+      aspect-ratio: unset !important; border-radius: 0 !important;
+      border: none !important; z-index: 9999 !important; margin: 0 !important;
+    }
     .cinema-player.is-fullscreen.fit-fill video {
-      object-fit: fill; width: 100vw !important; height: 100vh !important;
-      transform: scale(1.08) translateX(-2%);
+      object-fit: fill !important; width: 100% !important; height: 100% !important;
+      transform: scale(1.08) translateX(-1.5%) !important;
     }
     .cinema-player.is-fullscreen.fit-cover video {
-      object-fit: cover; width: 100vw !important; height: 100vh !important;
-      transform: scale(1.08) translateX(-2%);
+      object-fit: cover !important; width: 100% !important; height: 100% !important;
+      transform: scale(1.08) translateX(-1.5%) !important;
     }
     .cinema-player.is-fullscreen.fit-contain video {
-      object-fit: contain; width: 100vw !important; height: 100vh !important;
+      object-fit: contain !important; width: 100% !important; height: 100% !important;
+      transform: none !important;
     }
 
     .expand-hint {
@@ -133,13 +139,6 @@
     .cinema-player:not(.is-fullscreen) .aspect-menu,
     .cinema-player:not(.is-fullscreen) .unlock-btn {
       display: none !important;
-    }
-
-    .cinema-player.is-fullscreen {
-      position: fixed !important; inset: 0 !important;
-      width: 100vw !important; height: 100vh !important;
-      aspect-ratio: unset !important; border-radius: 0 !important;
-      border: none !important; z-index: 9999 !important; margin: 0 !important;
     }
 
     .controls-overlay {
