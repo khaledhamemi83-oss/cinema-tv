@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سينما الترفيه - مكتبتي الخاصة</title>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    const hlsScript = document.createElement("script");
+    hlsScript.src = "https://" + "cdn.jsdelivr.net/npm/hls.js@latest";
+    document.head.appendChild(hlsScript);
+  </script>
   <style>
     :root {
       --bg: #0f1014;
@@ -142,7 +146,7 @@
 </div>
 
 <script>
-  const DOMAIN = "https://onrender.com";
+  const SERVER = "https://" + "cartoon-hls-bot" + ".onrender.com";
   const CHANNEL = "-1005715757596";
 
   const LIBRARY = [
@@ -152,7 +156,7 @@
       color: "linear-gradient(135deg, #6b1d28, #241934)",
       poster: "",
       episodes: [
-        { name: "الحلقة 1", url: DOMAIN + "/hls/" + CHANNEL + "/78.m3u8" },
+        { name: "الحلقة 1", url: SERVER + "/hls/" + CHANNEL + "/78.m3u8" },
       ]
     },
     {
@@ -239,7 +243,7 @@
     const video = document.getElementById("videoPlayer");
     if (hls) { hls.destroy(); }
 
-    if (Hls.isSupported()) {
+    if (typeof Hls !== "undefined" && Hls.isSupported()) {
       hls = new Hls();
       hls.loadSource(url);
       hls.attachMedia(video);
