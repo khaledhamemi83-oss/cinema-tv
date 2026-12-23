@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سينما الترفيه - مكتبتي الخاصة</title>
   <script>
+    const plyrCss = document.createElement("link");
+    plyrCss.rel = "stylesheet";
+    plyrCss.href = "https://" + "cdn.plyr.io/3.7.8/plyr.css";
+    document.head.appendChild(plyrCss);
+
+    const plyrJs = document.createElement("script");
+    plyrJs.src = "https://" + "cdn.plyr.io/3.7.8/plyr.polyfilled.js";
+    document.head.appendChild(plyrJs);
+
     const hlsScript = document.createElement("script");
     hlsScript.src = "https://" + "cdn.jsdelivr.net/npm/hls.js@latest";
     document.head.appendChild(hlsScript);
@@ -17,6 +26,7 @@
       --red: #e50914;
       --text: #ffffff;
       --muted: #9ca3af;
+      --plyr-color-main: #f5b400;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
@@ -81,23 +91,43 @@
     }
 
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94);
-      z-index: 100; padding: 20px; overflow-y: auto;
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      z-index: 100; padding: 16px; overflow-y: auto;
     }
     .modal.open { display: block; }
-    .modal-content { max-width: 900px; margin: 0 auto; }
+    .modal-content { max-width: 950px; margin: 0 auto; }
     .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
     .close-btn {
       background: var(--red); color: #fff; border: none; padding: 8px 18px;
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
+
+    /* شريط التحكم في أبعاد الصورة */
+    .aspect-bar {
+      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .aspect-btn {
+      background: #1f222b; color: var(--text); border: 1px solid #353947;
+      padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    .aspect-btn.active {
+      background: var(--gold); color: #000; font-weight: bold; border-color: var(--gold);
+    }
+
     .player-box {
       width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px;
-      border: 1px solid #333; margin-bottom: 18px; overflow: hidden;
+      border: 1px solid #333; margin-bottom: 18px; overflow: hidden; direction: ltr;
     }
-    video, iframe { width: 100%; height: 100%; border: none; }
+    .player-box video, .player-box iframe, .plyr {
+      width: 100%; height: 100%; border: none;
+    }
+    /* أوضاع تكبير الصورة */
+    .fit-contain video { object-fit: contain !important; }
+    .fit-cover video { object-fit: cover !important; }
+    .fit-fill video { object-fit: fill !important; }
+
     .episodes-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
     }
@@ -141,7 +171,15 @@
       <h2 id="modalTitle">عنوان العمل</h2>
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
-    <div class="player-box" id="playerContainer"></div>
+
+    <!-- أزرار التحكم في حجم وأبعاد الصورة -->
+    <div class="aspect-bar">
+      <button class="aspect-btn active" onclick="setVideoFit('fit-contain', this)">📐 الحجم الأصلي</button>
+      <button class="aspect-btn" onclick="setVideoFit('fit-cover', this)">🔍 تكبير لملء الشاشة</button>
+      <button class="aspect-btn" onclick="setVideoFit('fit-fill', this)">↔️ تمديد كامل</button>
+    </div>
+
+    <div class="player-box fit-contain" id="playerContainer"></div>
     <div class="episodes-grid" id="episodesList"></div>
   </div>
 </div>
@@ -149,7 +187,6 @@
 <script>
   const ARCHIVE_BASE = "https://" + "archive.org";
 
-  // دالة ذكية تولّد جميع حلقات الموسم من Archive.org تلقائياً
   function buildArchiveSeason(itemId, count) {
     const list = [];
     for (let i = 1; i <= count; i++) {
@@ -194,7 +231,16 @@
   ];
 
   let hls = null;
+  let player = null;
   const grid = document.getElementById("cardsGrid");
+
+  function setVideoFit(fitClass, btn) {
+    const box = document.getElementById("playerContainer");
+    box.classList.remove("fit-contain", "fit-cover", "fit-fill");
+    box.classList.add(fitClass);
+    document.querySelectorAll(".aspect-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
 
   function renderCards(cat = "all") {
     grid.innerHTML = "";
@@ -252,6 +298,7 @@
     if (btnElement) btnElement.classList.add("playing");
 
     const container = document.getElementById("playerContainer");
+    if (player) { player.destroy(); player = null; }
     if (hls) { hls.destroy(); hls = null; }
     container.innerHTML = "";
 
@@ -283,9 +330,17 @@
       video.src = url;
       video.play();
     }
+
+    if (typeof Plyr !== "undefined") {
+      player = new Plyr(video, {
+        controls: ['play-large', 'rewind', 'play', 'fast-forward', 'progress', 'current-time', 'mute', 'volume', 'settings', 'fullscreen'],
+        seekTime: 10
+      });
+    }
   }
 
   function closeModal() {
+    if (player) { player.destroy(); player = null; }
     if (hls) { hls.destroy(); hls = null; }
     document.getElementById("playerContainer").innerHTML = "";
     document.getElementById("playerModal").classList.remove("open");
