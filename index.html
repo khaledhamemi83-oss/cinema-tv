@@ -5,15 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سينما الترفيه - مكتبتي الخاصة</title>
   <script>
-    const plyrCss = document.createElement("link");
-    plyrCss.rel = "stylesheet";
-    plyrCss.href = "https://" + "cdn.plyr.io/3.7.8/plyr.css";
-    document.head.appendChild(plyrCss);
-
-    const plyrJs = document.createElement("script");
-    plyrJs.src = "https://" + "cdn.plyr.io/3.7.8/plyr.polyfilled.js";
-    document.head.appendChild(plyrJs);
-
     const hlsScript = document.createElement("script");
     hlsScript.src = "https://" + "cdn.jsdelivr.net/npm/hls.js@latest";
     document.head.appendChild(hlsScript);
@@ -26,7 +17,6 @@
       --red: #e50914;
       --text: #ffffff;
       --muted: #9ca3af;
-      --plyr-color-main: #f5b400;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
@@ -90,8 +80,9 @@
       padding: 3px 10px; border-radius: 8px; font-size: 0.78rem;
     }
 
+    /* نافذة الحلقات */
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96);
       z-index: 100; padding: 16px; overflow-y: auto;
     }
     .modal.open { display: block; }
@@ -104,35 +95,122 @@
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
 
-    .player-box {
-      width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px;
-      border: 1px solid #333; margin-bottom: 18px; overflow: hidden; direction: ltr; position: relative;
+    /* المشغل السينمائي المخصص */
+    .cinema-player {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #000; border-radius: 12px; overflow: hidden;
+      margin-bottom: 18px; border: 1px solid #2c303d; direction: ltr;
+      user-select: none;
     }
-    .player-box video, .player-box iframe, .plyr, .plyr__video-wrapper {
-      width: 100% !important; height: 100% !important; border: none;
+    .cinema-player:fullscreen { border-radius: 0; border: none; width: 100vw; height: 100vh; }
+    .cinema-player video {
+      width: 100%; height: 100%; display: block;
+    }
+    .fit-contain video { object-fit: contain; }
+    .fit-cover video { object-fit: cover; }
+    .fit-fill video { object-fit: fill; }
+
+    /* طبقة التحكم الشفافة */
+    .controls-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.88) 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 18px; transition: opacity 0.25s ease; z-index: 10;
+    }
+    .controls-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    /* الشريط العلوي داخل المشغل */
+    .player-top {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .back-arrow {
+      background: none; border: none; color: #fff; font-size: 1.5rem;
+      cursor: pointer; padding: 4px 8px;
+    }
+    .top-title { font-size: 1rem; font-weight: bold; color: #fff; }
+    .top-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-icon-btn {
+      background: none; border: none; color: #fff;
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.2s;
+    }
+    .top-icon-btn:hover, .top-icon-btn.active { background: rgba(255,255,255,0.15); color: #38bdf8; }
+    .top-icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* قائمة Aspect Ratio المنبثقة */
+    .aspect-menu {
+      position: absolute; top: 56px; right: 18px; width: 215px;
+      background: #111318; border: 1px solid #2e3342; border-radius: 12px;
+      padding: 8px 0; z-index: 30; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.85);
+    }
+    .aspect-menu.open { display: block; }
+    .aspect-menu-title {
+      padding: 10px 16px; font-size: 0.95rem; font-weight: bold; color: #fff;
+      border-bottom: 1px solid #232733; margin-bottom: 4px;
+    }
+    .aspect-option {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; padding: 11px 16px; background: none; border: none;
+      color: #cbd5e1; font-size: 0.9rem; cursor: pointer; text-align: left;
+    }
+    .aspect-option .opt-left { display: flex; align-items: center; gap: 10px; }
+    .aspect-option.selected {
+      background: rgba(14, 165, 233, 0.22); color: #38bdf8; font-weight: bold;
     }
 
-    /* أوضاع تكبير الصورة داخل Plyr وحتى في وضع ملء الشاشة */
-    .fit-contain .plyr__video-wrapper video, .fit-contain video { object-fit: contain !important; }
-    .fit-cover .plyr__video-wrapper video, .fit-cover video { object-fit: cover !important; }
-    .fit-fill .plyr__video-wrapper video, .fit-fill video { object-fit: fill !important; }
-
-    /* زر التكبير المدمج داخل شريط تحكم Plyr */
-    .plyr-zoom-btn {
-      background: rgba(245, 180, 0, 0.18);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      cursor: pointer;
-      white-space: nowrap;
-      margin: 0 4px;
+    /* أزرار المنتصف (30 / 10 / تشغيل / 10 / 30) */
+    .player-center {
+      display: flex; justify-content: center; align-items: center; gap: 22px;
     }
-    .plyr-zoom-btn:hover {
-      background: var(--gold);
-      color: #000;
+    .skip-btn {
+      background: none; border: none; color: #fff; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 44px; height: 44px; position: relative; font-weight: bold;
+    }
+    .skip-btn svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.2; }
+    .skip-num {
+      position: absolute; font-size: 0.65rem; font-weight: bold; color: #fff; top: 15px;
+    }
+    .play-main-btn {
+      background: none; border: none; color: #fff; cursor: pointer;
+      width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+    }
+    .skip-btn:active, .play-main-btn:active { transform: scale(0.9); }
+
+    /* الشريط السفلي (أزرار الحلقة السابقة/التالية + شريط الوقت) */
+    .player-bottom-wrap {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .slider-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .seek-slider {
+      flex: 1; accent-color: #fff; height: 4px; cursor: pointer;
+    }
+    .bottom-bar-info {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .time-label { font-size: 0.8rem; color: #e5e7eb; min-width: 44px; }
+    .ep-nav-group {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .ep-nav-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 0.8rem;
+      font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+    .ep-nav-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .ep-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* زر فك القفل */
+    .unlock-btn {
+      position: absolute; top: 16px; right: 16px; z-index: 40;
+      background: rgba(0,0,0,0.75); color: var(--gold); border: 1.5px solid var(--gold);
+      padding: 8px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; display: none;
     }
 
     .episodes-grid {
@@ -179,7 +257,91 @@
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
 
-    <div class="player-box fit-contain" id="playerContainer"></div>
+    <!-- المشغل السينمائي المتكامل -->
+    <div class="cinema-player fit-contain" id="cinemaBox" onclick="toggleControls(event)">
+      <video id="videoEl" playsinline preload="auto"></video>
+
+      <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
+
+      <!-- قائمة Aspect Ratio في الأعلى -->
+      <div class="aspect-menu" id="aspectMenu" onclick="event.stopPropagation()">
+        <div class="aspect-menu-title">Aspect Ratio</div>
+        <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
+          <span class="opt-left">⛶ Fit Screen</span><span class="check"></span>
+        </button>
+        <button class="aspect-option" id="opt-fit-fill" onclick="setAspect('fit-fill')">
+          <span class="opt-left">⤢ Stretch</span><span class="check"></span>
+        </button>
+        <button class="aspect-option selected" id="opt-fit-contain" onclick="setAspect('fit-contain')">
+          <span class="opt-left">▣ Center / Normal</span><span class="check">✓</span>
+        </button>
+      </div>
+
+      <!-- طبقة الأزرار -->
+      <div class="controls-overlay" id="controlsOverlay">
+        <!-- الشريط العلوي -->
+        <div class="player-top">
+          <div class="top-left">
+            <button class="back-arrow" onclick="exitPlayer(event)">←</button>
+            <div>
+              <div class="top-title" id="playerShowTitle">اسم العمل</div>
+              <div class="top-sub" id="playerEpSub">S1 · #1</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <!-- زر تكبير الصورة (Aspect Ratio) -->
+            <button class="top-icon-btn" title="Aspect Ratio" onclick="toggleAspectMenu(event)">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 9h2v2M9 15H7v-2"/></svg>
+            </button>
+            <!-- زر ملء الشاشة -->
+            <button class="top-icon-btn" title="Fullscreen" onclick="toggleFullscreen(event)">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="10" width="7" height="6" fill="currentColor"/></svg>
+            </button>
+            <!-- زر القفل -->
+            <button class="top-icon-btn" title="Lock" onclick="toggleLock(event)">
+              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- أزرار المنتصف (30 / 10 / تشغيل / 10 / 30) -->
+        <div class="player-center">
+          <button class="skip-btn" onclick="skipTime(-30, event)">
+            <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
+            <span class="skip-num">30</span>
+          </button>
+          <button class="skip-btn" onclick="skipTime(-10, event)">
+            <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
+            <span class="skip-num">10</span>
+          </button>
+          <button class="play-main-btn" id="playPauseBtn" onclick="togglePlay(event)">❚❚</button>
+          <button class="skip-btn" onclick="skipTime(10, event)">
+            <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
+            <span class="skip-num">10</span>
+          </button>
+          <button class="skip-btn" onclick="skipTime(30, event)">
+            <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
+            <span class="skip-num">30</span>
+          </button>
+        </div>
+
+        <!-- الشريط السفلي (شريط التقدم + أزرار الحلقة السابقة والتالية) -->
+        <div class="player-bottom-wrap" onclick="event.stopPropagation()">
+          <div class="slider-row">
+            <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" oninput="seekVideo(this.value)" />
+          </div>
+          <div class="bottom-bar-info">
+            <span class="time-label" id="currTime">00:00</span>
+            <div class="ep-nav-group">
+              <button class="ep-nav-btn" id="prevEpBtn" onclick="prevEpisode(event)">⏮ السابقة</button>
+              <button class="ep-nav-btn" id="nextEpBtn" onclick="nextEpisode(event)">التالية ⏭</button>
+            </div>
+            <span class="time-label" id="durTime" style="text-align:right;">00:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="episodes-grid" id="episodesList"></div>
   </div>
 </div>
@@ -231,35 +393,15 @@
   ];
 
   let hls = null;
-  let player = null;
-  let currentMode = "fit-contain";
-  const modes = [
-    { cls: "fit-contain", label: "📐 أصلي" },
-    { cls: "fit-cover", label: "🔍 تكبير" },
-    { cls: "fit-fill", label: "↔️ تمديد" }
-  ];
-  let modeIndex = 0;
+  let currentShow = null;
+  let currentEpIndex = 0;
+  let isLocked = false;
+  let hideTimer = null;
+
   const grid = document.getElementById("cardsGrid");
-
-  function applyVideoFit() {
-    const mode = modes[modeIndex];
-    currentMode = mode.cls;
-    const box = document.getElementById("playerContainer");
-    const plyrEl = box.querySelector(".plyr");
-    box.classList.remove("fit-contain", "fit-cover", "fit-fill");
-    box.classList.add(mode.cls);
-    if (plyrEl) {
-      plyrEl.classList.remove("fit-contain", "fit-cover", "fit-fill");
-      plyrEl.classList.add(mode.cls);
-    }
-    const zBtn = document.getElementById("inPlayerZoomBtn");
-    if (zBtn) zBtn.textContent = mode.label;
-  }
-
-  function cycleZoom() {
-    modeIndex = (modeIndex + 1) % modes.length;
-    applyVideoFit();
-  }
+  const video = document.getElementById("videoEl");
+  const overlay = document.getElementById("controlsOverlay");
+  const aspectMenu = document.getElementById("aspectMenu");
 
   function renderCards(cat = "all") {
     grid.innerHTML = "";
@@ -296,76 +438,190 @@
 
   function openShow(item) {
     if (item.episodes.length === 0) return;
+    currentShow = item;
     document.getElementById("modalTitle").textContent = item.title;
-    const epList = document.getElementById("episodesList");
-    epList.innerHTML = "";
-
-    item.episodes.forEach((ep, i) => {
-      const btn = document.createElement("button");
-      btn.className = "ep-btn";
-      btn.textContent = ep.name;
-      btn.onclick = () => playStream(ep.url, btn);
-      epList.appendChild(btn);
-      if (i === 0) playStream(ep.url, btn);
-    });
-
+    document.getElementById("playerShowTitle").textContent = item.title;
+    playEpisodeAt(0);
     document.getElementById("playerModal").classList.add("open");
   }
 
-  function playStream(url, btnElement) {
-    document.querySelectorAll(".ep-btn").forEach(b => b.classList.remove("playing"));
-    if (btnElement) btnElement.classList.add("playing");
+  function renderEpisodeButtons() {
+    const epList = document.getElementById("episodesList");
+    epList.innerHTML = "";
+    currentShow.episodes.forEach((ep, i) => {
+      const btn = document.createElement("button");
+      btn.className = "ep-btn" + (i === currentEpIndex ? " playing" : "");
+      btn.textContent = ep.name;
+      btn.onclick = () => playEpisodeAt(i);
+      epList.appendChild(btn);
+    });
+  }
 
-    const container = document.getElementById("playerContainer");
-    if (player) { player.destroy(); player = null; }
+  function playEpisodeAt(index) {
+    if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
+    currentEpIndex = index;
+    const ep = currentShow.episodes[index];
+    document.getElementById("playerEpSub").textContent = "S1 · #" + (index + 1) + " (" + ep.name + ")";
+    document.getElementById("prevEpBtn").disabled = (index === 0);
+    document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
+    renderEpisodeButtons();
+
     if (hls) { hls.destroy(); hls = null; }
-    container.innerHTML = "";
-
-    const video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    container.appendChild(video);
-
-    if (url.includes(".m3u8")) {
-      if (typeof Hls !== "undefined" && Hls.isSupported()) {
-        hls = new Hls();
-        hls.loadSource(url);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
-      } else {
-        video.src = url;
-        video.play();
-      }
+    if (ep.url.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(ep.url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
     } else {
-      video.src = url;
+      video.src = ep.url;
       video.play();
     }
+    document.getElementById("playPauseBtn").textContent = "❚❚";
+    showControlsTemporarily();
+  }
 
-    if (typeof Plyr !== "undefined") {
-      player = new Plyr(video, {
-        controls: ['play-large', 'rewind', 'play', 'fast-forward', 'progress', 'current-time', 'mute', 'volume', 'settings', 'fullscreen'],
-        seekTime: 10
-      });
-      const plyrEl = container.querySelector(".plyr");
-      const controlsBar = container.querySelector(".plyr__controls");
-      if (plyrEl && controlsBar) {
-        plyrEl.classList.add(currentMode);
-        const zBtn = document.createElement("button");
-        zBtn.type = "button";
-        zBtn.id = "inPlayerZoomBtn";
-        zBtn.className = "plyr-zoom-btn";
-        zBtn.textContent = modes[modeIndex].label;
-        zBtn.onclick = (e) => { e.stopPropagation(); cycleZoom(); };
-        controlsBar.insertBefore(zBtn, controlsBar.lastElementChild);
+  function nextEpisode(e) {
+    if (e) e.stopPropagation();
+    if (currentShow && currentEpIndex + 1 < currentShow.episodes.length) {
+      playEpisodeAt(currentEpIndex + 1);
+    }
+  }
+
+  function prevEpisode(e) {
+    if (e) e.stopPropagation();
+    if (currentShow && currentEpIndex - 1 >= 0) {
+      playEpisodeAt(currentEpIndex - 1);
+    }
+  }
+
+  function togglePlay(e) {
+    if (e) e.stopPropagation();
+    if (video.paused) {
+      video.play();
+      document.getElementById("playPauseBtn").textContent = "❚❚";
+    } else {
+      video.pause();
+      document.getElementById("playPauseBtn").textContent = "▶";
+    }
+    showControlsTemporarily();
+  }
+
+  function skipTime(sec, e) {
+    if (e) e.stopPropagation();
+    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + sec));
+    showControlsTemporarily();
+  }
+
+  function toggleAspectMenu(e) {
+    if (e) e.stopPropagation();
+    aspectMenu.classList.toggle("open");
+    clearTimeout(hideTimer);
+  }
+
+  function setAspect(modeClass) {
+    const box = document.getElementById("cinemaBox");
+    box.classList.remove("fit-contain", "fit-cover", "fit-fill");
+    box.classList.add(modeClass);
+
+    document.querySelectorAll(".aspect-option").forEach(opt => {
+      opt.classList.remove("selected");
+      opt.querySelector(".check").textContent = "";
+    });
+    const activeOpt = document.getElementById("opt-" + modeClass);
+    if (activeOpt) {
+      activeOpt.classList.add("selected");
+      activeOpt.querySelector(".check").textContent = "✓";
+    }
+    aspectMenu.classList.remove("open");
+    showControlsTemporarily();
+  }
+
+  function toggleFullscreen(e) {
+    if (e) e.stopPropagation();
+    const box = document.getElementById("cinemaBox");
+    if (!document.fullscreenElement) {
+      if (box.requestFullscreen) box.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+
+  function toggleLock(e) {
+    if (e) e.stopPropagation();
+    isLocked = !isLocked;
+    aspectMenu.classList.remove("open");
+    if (isLocked) {
+      overlay.classList.add("hidden");
+      document.getElementById("unlockBtn").style.display = "block";
+    } else {
+      document.getElementById("unlockBtn").style.display = "none";
+      overlay.classList.remove("hidden");
+      showControlsTemporarily();
+    }
+  }
+
+  function toggleControls(e) {
+    if (isLocked) {
+      const uBtn = document.getElementById("unlockBtn");
+      uBtn.style.display = uBtn.style.display === "none" ? "block" : "none";
+      return;
+    }
+    if (aspectMenu.classList.contains("open")) {
+      aspectMenu.classList.remove("open");
+      return;
+    }
+    if (overlay.classList.contains("hidden")) {
+      showControlsTemporarily();
+    } else {
+      overlay.classList.add("hidden");
+    }
+  }
+
+  function showControlsTemporarily() {
+    if (isLocked) return;
+    overlay.classList.remove("hidden");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      if (!video.paused && !aspectMenu.classList.contains("open")) {
+        overlay.classList.add("hidden");
       }
+    }, 3500);
+  }
+
+  function exitPlayer(e) {
+    if (e) e.stopPropagation();
+    if (document.fullscreenElement) document.exitFullscreen();
+    else closeModal();
+  }
+
+  function formatTime(sec) {
+    if (!sec || isNaN(sec)) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  video.addEventListener("timeupdate", () => {
+    document.getElementById("currTime").textContent = formatTime(video.currentTime);
+    document.getElementById("durTime").textContent = formatTime(video.duration);
+    if (video.duration) {
+      document.getElementById("seekSlider").value = (video.currentTime / video.duration) * 100;
+    }
+  });
+
+  video.addEventListener("ended", () => nextEpisode());
+
+  function seekVideo(val) {
+    if (video.duration) {
+      video.currentTime = (val / 100) * video.duration;
     }
   }
 
   function closeModal() {
-    if (player) { player.destroy(); player = null; }
+    video.pause();
+    video.src = "";
     if (hls) { hls.destroy(); hls = null; }
-    document.getElementById("playerContainer").innerHTML = "";
     document.getElementById("playerModal").classList.remove("open");
   }
 
