@@ -99,7 +99,7 @@
     }
     video, iframe { width: 100%; height: 100%; border: none; }
     .episodes-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
     }
     .ep-btn {
       background: var(--card); color: var(--text); border: 1.5px solid #323644;
@@ -147,15 +147,35 @@
 </div>
 
 <script>
+  const ARCHIVE_BASE = "https://" + "archive.org";
+
+  // دالة ذكية تولّد جميع حلقات الموسم من Archive.org تلقائياً
+  function buildArchiveSeason(itemId, count) {
+    const list = [];
+    for (let i = 1; i <= count; i++) {
+      const num = String(i).padStart(3, "0");
+      list.push({
+        name: "الحلقة " + i,
+        url: ARCHIVE_BASE + "/download/" + itemId + "/" + num + ".mp4"
+      });
+    }
+    return list;
+  }
+
   const LIBRARY = [
+    {
+      title: "دراغون بول زد مدبلج",
+      category: "anime",
+      color: "linear-gradient(135deg, #d97706, #7c2d12)",
+      poster: ARCHIVE_BASE + "/services/img/DBZAraDub",
+      episodes: buildArchiveSeason("DBZAraDub", 104)
+    },
     {
       title: "هزيم الرعد",
       category: "anime",
       color: "linear-gradient(135deg, #6b1d28, #241934)",
       poster: "",
-      episodes: [
-        { name: "تجربة سريعة (MP4)", url: "https://" + "googleapis.com" },
-      ]
+      episodes: []
     },
     {
       title: "كونان",
@@ -168,13 +188,6 @@
       title: "بوكيمون",
       category: "cartoon",
       color: "linear-gradient(135deg, #6e4716, #2d2013)",
-      poster: "",
-      episodes: []
-    },
-    {
-      title: "مسلسل تاريخي",
-      category: "series",
-      color: "linear-gradient(135deg, #154c36, #112a21)",
       poster: "",
       episodes: []
     }
@@ -242,7 +255,6 @@
     if (hls) { hls.destroy(); hls = null; }
     container.innerHTML = "";
 
-    // 1. دعم روابط يوتيوب تلقائياً
     if (url.includes("youtube.com") || url.includes("youtu.be")) {
       let videoId = "";
       if (url.includes("v=")) videoId = url.split("v=")[1].split("&")[0];
@@ -251,7 +263,6 @@
       return;
     }
 
-    // 2. مشغل الفيديو السريع لروابط MP4 و m3u8
     const video = document.createElement("video");
     video.controls = true;
     video.playsInline = true;
@@ -269,7 +280,6 @@
         video.play();
       }
     } else {
-      // تشغيل مباشر فوري لروابط MP4 (مثل Archive.org)
       video.src = url;
       video.play();
     }
