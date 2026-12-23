@@ -81,7 +81,7 @@
     }
 
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94);
       z-index: 100; padding: 20px; overflow-y: auto;
     }
     .modal.open { display: block; }
@@ -93,10 +93,11 @@
       background: var(--red); color: #fff; border: none; padding: 8px 18px;
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
-    video {
-      width: 100%; max-height: 65vh; background: #000; border-radius: 12px;
-      border: 1px solid #333; margin-bottom: 18px;
+    .player-box {
+      width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px;
+      border: 1px solid #333; margin-bottom: 18px; overflow: hidden;
     }
+    video, iframe { width: 100%; height: 100%; border: none; }
     .episodes-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
     }
@@ -140,15 +141,12 @@
       <h2 id="modalTitle">عنوان العمل</h2>
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
-    <video id="videoPlayer" controls playsinline></video>
+    <div class="player-box" id="playerContainer"></div>
     <div class="episodes-grid" id="episodesList"></div>
   </div>
 </div>
 
 <script>
-  const SERVER = "https://" + "cartoon-hls-bot" + ".onrender.com";
-  const CHANNEL = "-1005715757596";
-
   const LIBRARY = [
     {
       title: "هزيم الرعد",
@@ -156,7 +154,7 @@
       color: "linear-gradient(135deg, #6b1d28, #241934)",
       poster: "",
       episodes: [
-        { name: "الحلقة 1", url: SERVER + "/hls/" + CHANNEL + "/78.m3u8" },
+        { name: "تجربة سريعة (MP4)", url: "https://" + "googleapis.com" },
       ]
     },
     {
@@ -240,24 +238,46 @@
     document.querySelectorAll(".ep-btn").forEach(b => b.classList.remove("playing"));
     if (btnElement) btnElement.classList.add("playing");
 
-    const video = document.getElementById("videoPlayer");
-    if (hls) { hls.destroy(); }
+    const container = document.getElementById("playerContainer");
+    if (hls) { hls.destroy(); hls = null; }
+    container.innerHTML = "";
 
-    if (typeof Hls !== "undefined" && Hls.isSupported()) {
-      hls = new Hls();
-      hls.loadSource(url);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    // 1. دعم روابط يوتيوب تلقائياً
+    if (url.includes("youtube.com") || url.includes("youtu.be")) {
+      let videoId = "";
+      if (url.includes("v=")) videoId = url.split("v=")[1].split("&")[0];
+      else if (url.includes("youtu.be/")) videoId = url.split("youtu.be/")[1].split("?")[0];
+      container.innerHTML = `<iframe src="https://youtube.com{videoId}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`;
+      return;
+    }
+
+    // 2. مشغل الفيديو السريع لروابط MP4 و m3u8
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    container.appendChild(video);
+
+    if (url.includes(".m3u8")) {
+      if (typeof Hls !== "undefined" && Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+      } else {
+        video.src = url;
+        video.play();
+      }
+    } else {
+      // تشغيل مباشر فوري لروابط MP4 (مثل Archive.org)
       video.src = url;
       video.play();
     }
   }
 
   function closeModal() {
-    const video = document.getElementById("videoPlayer");
-    video.pause();
     if (hls) { hls.destroy(); hls = null; }
+    document.getElementById("playerContainer").innerHTML = "";
     document.getElementById("playerModal").classList.remove("open");
   }
 
