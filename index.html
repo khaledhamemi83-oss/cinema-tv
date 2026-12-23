@@ -80,7 +80,7 @@
       padding: 3px 10px; border-radius: 8px; font-size: 0.78rem;
     }
 
-    /* نافذة الحلقات الخارجية (نفس الصورة الأولى) */
+    /* نافذة الحلقات النظيفة */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96);
       z-index: 100; padding: 16px; overflow-y: auto;
@@ -88,47 +88,45 @@
     .modal.open { display: block; }
     .modal-content { max-width: 950px; margin: 0 auto; }
     .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
     }
     .close-btn {
       background: var(--red); color: #fff; border: none; padding: 8px 18px;
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
 
-    /* أزرار التحكم الخارجية في مقاس الصورة */
-    .outer-aspect-bar {
-      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
-    }
-    .aspect-btn {
-      background: #1f222b; color: var(--text); border: 1px solid #353947;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
-    }
-    .aspect-btn.active {
-      background: var(--gold); color: #000; font-weight: bold; border-color: var(--gold);
-    }
-
-    /* صندوق المشغل */
+    /* صندوق المشغل: يفتح بملء العرض تلقائياً بدون خطوط سوداء */
     .cinema-player {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
       background: #000; border-radius: 12px; overflow: hidden;
       margin-bottom: 18px; border: 1px solid #2c303d; direction: ltr;
-      user-select: none;
+      user-select: none; cursor: pointer;
     }
     .cinema-player video {
       width: 100%; height: 100%; display: block;
     }
-    .fit-contain video { object-fit: contain; }
-    .fit-cover video { object-fit: cover; }
     .fit-fill video { object-fit: fill; }
+    .fit-cover video { object-fit: cover; }
+    .fit-contain video { object-fit: contain; }
 
-    /* إخفاء واجهة السينما في الوضع المصغر وإظهار أزرار المتصفح العادية */
+    /* أيقونة دخول المشغل الكامل على الفيديو المصغر */
+    .expand-hint {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(0,0,0,0.75); color: var(--gold);
+      border: 1px solid var(--gold); padding: 5px 12px;
+      border-radius: 8px; font-size: 0.8rem; font-weight: bold;
+      z-index: 5; pointer-events: none;
+    }
+    .cinema-player.is-fullscreen .expand-hint { display: none; }
+
+    /* إخفاء واجهة السينما في الوضع المصغر */
     .cinema-player:not(.is-fullscreen) .controls-overlay,
     .cinema-player:not(.is-fullscreen) .aspect-menu,
     .cinema-player:not(.is-fullscreen) .unlock-btn {
       display: none !important;
     }
 
-    /* وضع الدخول إلى المشغل (ملء الشاشة الكامل مثل الصورة الثانية) */
+    /* وضع الدخول إلى المشغل (ملء الشاشة الكامل) */
     .cinema-player.is-fullscreen {
       position: fixed !important; inset: 0 !important;
       width: 100vw !important; height: 100vh !important;
@@ -281,17 +279,10 @@
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
 
-    <!-- أزرار التحكم الخارجية كما في الصورة الأولى -->
-    <div class="outer-aspect-bar">
-      <button class="aspect-btn active" id="outer-fit-contain" onclick="setAspect('fit-contain')">📐 الحجم الأصلي</button>
-      <button class="aspect-btn" id="outer-fit-cover" onclick="setAspect('fit-cover')">🔍 تكبير لملء الشاشة</button>
-      <button class="aspect-btn" id="outer-fit-fill" onclick="setAspect('fit-fill')">↔️ تمديد كامل</button>
-      <button class="aspect-btn" style="background:var(--red); border-color:var(--red); font-weight:bold;" onclick="enterFullCinema()">⛶ دخول المشغل</button>
-    </div>
-
-    <!-- صندوق المشغل (مصغر في الخارج / سينمائي كامل عند الدخول) -->
-    <div class="cinema-player fit-contain" id="cinemaBox" onclick="handleBoxClick(event)">
-      <video id="videoEl" controls playsinline preload="auto"></video>
+    <!-- صندوق المشغل النظيف بدون أزرار خارجية -->
+    <div class="cinema-player fit-fill" id="cinemaBox" onclick="handleBoxClick(event)">
+      <video id="videoEl" playsinline preload="auto"></video>
+      <div class="expand-hint">⛶ اضغط للدخول إلى المشغل</div>
 
       <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
 
@@ -301,11 +292,11 @@
         <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
           <span class="opt-left">⛶ Fit Screen</span><span class="check"></span>
         </button>
-        <button class="aspect-option" id="opt-fit-fill" onclick="setAspect('fit-fill')">
-          <span class="opt-left">⤢ Stretch</span><span class="check"></span>
+        <button class="aspect-option selected" id="opt-fit-fill" onclick="setAspect('fit-fill')">
+          <span class="opt-left">⤢ Stretch</span><span class="check">✓</span>
         </button>
-        <button class="aspect-option selected" id="opt-fit-contain" onclick="setAspect('fit-contain')">
-          <span class="opt-left">▣ Center / Normal</span><span class="check">✓</span>
+        <button class="aspect-option" id="opt-fit-contain" onclick="setAspect('fit-contain')">
+          <span class="opt-left">▣ Center / Normal</span><span class="check"></span>
         </button>
       </div>
 
@@ -480,7 +471,10 @@
       const btn = document.createElement("button");
       btn.className = "ep-btn" + (i === currentEpIndex ? " playing" : "");
       btn.textContent = ep.name;
-      btn.onclick = () => playEpisodeAt(i);
+      btn.onclick = () => {
+        playEpisodeAt(i);
+        enterFullCinema();
+      };
       epList.appendChild(btn);
     });
   }
@@ -508,10 +502,8 @@
     if (isCinemaMode) showControlsTemporarily();
   }
 
-  // الدخول إلى المشغل السينمائي الكامل
   function enterFullCinema() {
     isCinemaMode = true;
-    video.controls = false;
     cinemaBox.classList.add("is-fullscreen");
     if (cinemaBox.requestFullscreen) {
       cinemaBox.requestFullscreen().then(() => {
@@ -523,7 +515,6 @@
     showControlsTemporarily();
   }
 
-  // الخروج من المشغل والعودة للواجهة الخارجية
   function exitFullCinema(e) {
     if (e) e.stopPropagation();
     isCinemaMode = false;
@@ -531,7 +522,6 @@
     document.getElementById("unlockBtn").style.display = "none";
     aspectMenu.classList.remove("open");
     cinemaBox.classList.remove("is-fullscreen");
-    video.controls = true;
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
@@ -585,10 +575,6 @@
     cinemaBox.classList.remove("fit-contain", "fit-cover", "fit-fill");
     cinemaBox.classList.add(modeClass);
 
-    document.querySelectorAll(".outer-aspect-bar .aspect-btn").forEach(b => b.classList.remove("active"));
-    const outerBtn = document.getElementById("outer-" + modeClass);
-    if (outerBtn) outerBtn.classList.add("active");
-
     document.querySelectorAll(".aspect-option").forEach(opt => {
       opt.classList.remove("selected");
       opt.querySelector(".check").textContent = "";
@@ -617,7 +603,10 @@
   }
 
   function handleBoxClick(e) {
-    if (!isCinemaMode) return;
+    if (!isCinemaMode) {
+      enterFullCinema();
+      return;
+    }
     if (isLocked) {
       const uBtn = document.getElementById("unlockBtn");
       uBtn.style.display = uBtn.style.display === "none" ? "block" : "none";
