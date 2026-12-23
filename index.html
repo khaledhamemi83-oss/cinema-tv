@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سينما الترفيه - مكتبتي الخاصة</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #181a20;
+      --gold: #f5b400;
+      --red: #e50914;
+      --text: #ffffff;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; background: #14161c; border-bottom: 1px solid #232630;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .logo { display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: bold; color: var(--red); }
+    .vip-badge {
+      border: 1.5px solid var(--gold); color: var(--gold); padding: 4px 14px;
+      border-radius: 20px; font-size: 0.85rem; font-weight: bold;
+    }
+
+    .categories {
+      display: flex; justify-content: center; gap: 18px; padding: 20px 10px;
+      overflow-x: auto;
+    }
+    .cat-item {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: pointer; background: none; border: none; color: var(--muted);
+    }
+    .cat-circle {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--card);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      border: 2px solid transparent; transition: 0.2s;
+    }
+    .cat-item.active .cat-circle, .cat-item:focus .cat-circle {
+      border-color: var(--gold); background: #262216; transform: scale(1.08);
+    }
+    .cat-item.active { color: var(--text); font-weight: bold; }
+
+    .section-title {
+      margin: 10px 20px 16px; padding-right: 12px;
+      border-right: 4px solid var(--red); font-size: 1.2rem; font-weight: bold;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 16px; padding: 0 20px;
+    }
+    .card {
+      background: var(--card); border-radius: 14px; overflow: hidden;
+      border: 2px solid #262934; cursor: pointer; transition: 0.2s;
+      display: flex; flex-direction: column; text-align: center;
+    }
+    .card:hover, .card:focus { border-color: var(--gold); transform: translateY(-4px); outline: none; }
+    .poster {
+      height: 190px; width: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; font-weight: bold; background-size: cover; background-position: center;
+    }
+    .card-body { padding: 12px 8px; }
+    .card-title { font-size: 1rem; font-weight: bold; margin-bottom: 8px; }
+    .badge-ready {
+      display: inline-block; background: var(--red); color: #fff;
+      padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: bold;
+    }
+    .badge-soon {
+      display: inline-block; background: #2a2d38; color: var(--muted);
+      padding: 3px 10px; border-radius: 8px; font-size: 0.78rem;
+    }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      z-index: 100; padding: 20px; overflow-y: auto;
+    }
+    .modal.open { display: block; }
+    .modal-content { max-width: 900px; margin: 0 auto; }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .close-btn {
+      background: var(--red); color: #fff; border: none; padding: 8px 18px;
+      border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
+    }
+    video {
+      width: 100%; max-height: 65vh; background: #000; border-radius: 12px;
+      border: 1px solid #333; margin-bottom: 18px;
+    }
+    .episodes-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
+    }
+    .ep-btn {
+      background: var(--card); color: var(--text); border: 1.5px solid #323644;
+      padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    }
+    .ep-btn:hover, .ep-btn:focus, .ep-btn.playing {
+      background: var(--gold); color: #000; border-color: var(--gold); outline: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">▶ سينما الترفيه</div>
+  <div class="vip-badge">خاص VIP</div>
+</header>
+
+<div class="categories">
+  <button class="cat-item active" onclick="filterCat('all', this)">
+    <div class="cat-circle">⭐</div><span>الكل</span>
+  </button>
+  <button class="cat-item" onclick="filterCat('anime', this)">
+    <div class="cat-circle">⚔️</div><span>أنمي</span>
+  </button>
+  <button class="cat-item" onclick="filterCat('cartoon', this)">
+    <div class="cat-circle">🎨</div><span>كرتون</span>
+  </button>
+  <button class="cat-item" onclick="filterCat('series', this)">
+    <div class="cat-circle">📺</div><span>مسلسلات</span>
+  </button>
+</div>
+
+<h2 class="section-title">جميع الأقسام</h2>
+<div class="grid" id="cardsGrid"></div>
+
+<div class="modal" id="playerModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalTitle">عنوان العمل</h2>
+      <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
+    </div>
+    <video id="videoPlayer" controls playsinline></video>
+    <div class="episodes-grid" id="episodesList"></div>
+  </div>
+</div>
+
+<script>
+  const LIBRARY = [
+    {
+      title: "هزيم الرعد",
+      category: "anime",
+      color: "linear-gradient(135deg, #6b1d28, #241934)",
+      poster: "",
+      episodes: [
+        { name: "الحلقة 1", url: "https://onrender.com" },
+      ]
+    },
+    {
+      title: "كونان",
+      category: "anime",
+      color: "linear-gradient(135deg, #1b3668, #14223d)",
+      poster: "",
+      episodes: []
+    },
+    {
+      title: "بوكيمون",
+      category: "cartoon",
+      color: "linear-gradient(135deg, #6e4716, #2d2013)",
+      poster: "",
+      episodes: []
+    },
+    {
+      title: "مسلسل تاريخي",
+      category: "series",
+      color: "linear-gradient(135deg, #154c36, #112a21)",
+      poster: "",
+      episodes: []
+    }
+  ];
+
+  let hls = null;
+  const grid = document.getElementById("cardsGrid");
+
+  function renderCards(cat = "all") {
+    grid.innerHTML = "";
+    LIBRARY.filter(item => cat === "all" || item.category === cat).forEach((item) => {
+      const count = item.episodes.length;
+      const badge = count > 0
+        ? `<span class="badge-ready">${count} حلقة جاهزة</span>`
+        : `<span class="badge-soon">قريباً</span>`;
+      const posterStyle = item.poster
+        ? `background-image: url('${item.poster}')`
+        : `background: ${item.color}`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <div class="poster" style="${posterStyle}"></div>
+        <div class="card-body">
+          <div class="card-title">${item.title}</div>
+          ${badge}
+        </div>
+      `;
+      card.onclick = () => openShow(item);
+      card.onkeydown = (e) => { if (e.key === "Enter") openShow(item); };
+      grid.appendChild(card);
+    });
+  }
+
+  function filterCat(cat, btn) {
+    document.querySelectorAll(".cat-item").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCards(cat);
+  }
+
+  function openShow(item) {
+    if (item.episodes.length === 0) return;
+    document.getElementById("modalTitle").textContent = item.title;
+    const epList = document.getElementById("episodesList");
+    epList.innerHTML = "";
+
+    item.episodes.forEach((ep, i) => {
+      const btn = document.createElement("button");
+      btn.className = "ep-btn";
+      btn.textContent = ep.name;
+      btn.onclick = () => playStream(ep.url, btn);
+      epList.appendChild(btn);
+      if (i === 0) playStream(ep.url, btn);
+    });
+
+    document.getElementById("playerModal").classList.add("open");
+  }
+
+  function playStream(url, btnElement) {
+    document.querySelectorAll(".ep-btn").forEach(b => b.classList.remove("playing"));
+    if (btnElement) btnElement.classList.add("playing");
+
+    const video = document.getElementById("videoPlayer");
+    if (hls) { hls.destroy(); }
+
+    if (Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = url;
+      video.play();
+    }
+  }
+
+  function closeModal() {
+    const video = document.getElementById("videoPlayer");
+    video.pause();
+    if (hls) { hls.destroy(); hls = null; }
+    document.getElementById("playerModal").classList.remove("open");
+  }
+
+  renderCards();
+</script>
+</body>
+</html>
