@@ -80,7 +80,6 @@
       padding: 3px 10px; border-radius: 8px; font-size: 0.78rem;
     }
 
-    /* نافذة الحلقات النظيفة */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96);
       z-index: 100; padding: 16px; overflow-y: auto;
@@ -95,7 +94,6 @@
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
 
-    /* صندوق المشغل: يفتح بملء العرض تلقائياً بدون خطوط سوداء */
     .cinema-player {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
       background: #000; border-radius: 12px; overflow: hidden;
@@ -109,7 +107,17 @@
     .fit-cover video { object-fit: cover; }
     .fit-contain video { object-fit: contain; }
 
-    /* أيقونة دخول المشغل الكامل على الفيديو المصغر */
+    /* تغطية الحافة السوداء بالكامل عند الدخول لوضع ملء الشاشة */
+    .cinema-player.is-fullscreen.fit-fill video {
+      object-fit: fill; width: 100vw !important; height: 100vh !important; transform: scale(1.03);
+    }
+    .cinema-player.is-fullscreen.fit-cover video {
+      object-fit: cover; width: 100vw !important; height: 100vh !important; transform: scale(1.03);
+    }
+    .cinema-player.is-fullscreen.fit-contain video {
+      object-fit: contain; width: 100vw !important; height: 100vh !important;
+    }
+
     .expand-hint {
       position: absolute; bottom: 10px; right: 10px;
       background: rgba(0,0,0,0.75); color: var(--gold);
@@ -119,14 +127,12 @@
     }
     .cinema-player.is-fullscreen .expand-hint { display: none; }
 
-    /* إخفاء واجهة السينما في الوضع المصغر */
     .cinema-player:not(.is-fullscreen) .controls-overlay,
     .cinema-player:not(.is-fullscreen) .aspect-menu,
     .cinema-player:not(.is-fullscreen) .unlock-btn {
       display: none !important;
     }
 
-    /* وضع الدخول إلى المشغل (ملء الشاشة الكامل) */
     .cinema-player.is-fullscreen {
       position: fixed !important; inset: 0 !important;
       width: 100vw !important; height: 100vh !important;
@@ -134,7 +140,6 @@
       border: none !important; z-index: 9999 !important; margin: 0 !important;
     }
 
-    /* طبقة التحكم السينمائية داخل ملء الشاشة */
     .controls-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.88) 100%);
@@ -163,7 +168,6 @@
     .top-icon-btn:hover, .top-icon-btn.active { background: rgba(255,255,255,0.15); color: #38bdf8; }
     .top-icon-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-    /* قائمة Aspect Ratio في الأعلى */
     .aspect-menu {
       position: absolute; top: 60px; right: 22px; width: 220px;
       background: #111318; border: 1px solid #2e3342; border-radius: 12px;
@@ -184,7 +188,6 @@
       background: rgba(14, 165, 233, 0.22); color: #38bdf8; font-weight: bold;
     }
 
-    /* أزرار المنتصف (30 / 10 / تشغيل / 10 / 30) */
     .player-center {
       display: flex; justify-content: center; align-items: center; gap: 24px;
     }
@@ -204,7 +207,6 @@
     }
     .skip-btn:active, .play-main-btn:active { transform: scale(0.9); }
 
-    /* الشريط السفلي (شريط التقدم + أزرار الحلقة السابقة والتالية) */
     .player-bottom-wrap {
       display: flex; flex-direction: column; gap: 10px;
     }
@@ -279,14 +281,12 @@
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
 
-    <!-- صندوق المشغل النظيف بدون أزرار خارجية -->
     <div class="cinema-player fit-fill" id="cinemaBox" onclick="handleBoxClick(event)">
       <video id="videoEl" playsinline preload="auto"></video>
       <div class="expand-hint">⛶ اضغط للدخول إلى المشغل</div>
 
       <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
 
-      <!-- قائمة Aspect Ratio داخل المشغل -->
       <div class="aspect-menu" id="aspectMenu" onclick="event.stopPropagation()">
         <div class="aspect-menu-title">Aspect Ratio</div>
         <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
@@ -300,7 +300,6 @@
         </button>
       </div>
 
-      <!-- واجهة الأزرار داخل المشغل السينمائي -->
       <div class="controls-overlay" id="controlsOverlay">
         <div class="player-top">
           <div class="top-left">
