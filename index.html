@@ -107,12 +107,14 @@
     .fit-cover video { object-fit: cover; }
     .fit-contain video { object-fit: contain; }
 
-    /* تغطية الحافة السوداء بالكامل عند الدخول لوضع ملء الشاشة */
+    /* إزالة الخط الأسود الرفيع من اليسار بالكامل عند ملء الشاشة */
     .cinema-player.is-fullscreen.fit-fill video {
-      object-fit: fill; width: 100vw !important; height: 100vh !important; transform: scale(1.03);
+      object-fit: fill; width: 100vw !important; height: 100vh !important;
+      transform: scale(1.08) translateX(-2%);
     }
     .cinema-player.is-fullscreen.fit-cover video {
-      object-fit: cover; width: 100vw !important; height: 100vh !important; transform: scale(1.03);
+      object-fit: cover; width: 100vw !important; height: 100vh !important;
+      transform: scale(1.08) translateX(-2%);
     }
     .cinema-player.is-fullscreen.fit-contain video {
       object-fit: contain; width: 100vw !important; height: 100vh !important;
