@@ -97,22 +97,11 @@
     .modal.open { display: block; }
     .modal-content { max-width: 950px; margin: 0 auto; }
     .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
     }
     .close-btn {
       background: var(--red); color: #fff; border: none; padding: 8px 18px;
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
-    }
-
-    .aspect-bar {
-      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
-    }
-    .aspect-btn {
-      background: #1f222b; color: var(--text); border: 1px solid #353947;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
-    }
-    .aspect-btn.active {
-      background: var(--gold); color: #000; font-weight: bold; border-color: var(--gold);
     }
 
     .player-box {
@@ -123,17 +112,27 @@
       width: 100% !important; height: 100% !important; border: none;
     }
 
-    /* إصلاح التكبير داخل Plyr وحتى في وضع ملء الشاشة */
+    /* أوضاع تكبير الصورة داخل Plyr وحتى في وضع ملء الشاشة */
     .fit-contain .plyr__video-wrapper video, .fit-contain video { object-fit: contain !important; }
     .fit-cover .plyr__video-wrapper video, .fit-cover video { object-fit: cover !important; }
     .fit-fill .plyr__video-wrapper video, .fit-fill video { object-fit: fill !important; }
 
-    /* زر التكبير العائم داخل شاشة الفيديو أثناء ملء الشاشة */
-    .zoom-float-btn {
-      position: absolute; top: 14px; right: 14px; z-index: 9999;
-      background: rgba(15, 16, 20, 0.75); color: var(--gold);
-      border: 1.5px solid var(--gold); padding: 6px 12px; border-radius: 8px;
-      font-size: 0.85rem; font-weight: bold; cursor: pointer;
+    /* زر التكبير المدمج داخل شريط تحكم Plyr */
+    .plyr-zoom-btn {
+      background: rgba(245, 180, 0, 0.18);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      margin: 0 4px;
+    }
+    .plyr-zoom-btn:hover {
+      background: var(--gold);
+      color: #000;
     }
 
     .episodes-grid {
@@ -178,12 +177,6 @@
     <div class="modal-header">
       <h2 id="modalTitle">عنوان العمل</h2>
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
-    </div>
-
-    <div class="aspect-bar">
-      <button class="aspect-btn active" id="btn-fit-contain" onclick="setVideoFit('fit-contain')">📐 الحجم الأصلي</button>
-      <button class="aspect-btn" id="btn-fit-cover" onclick="setVideoFit('fit-cover')">🔍 ملء الشاشة (Zoom)</button>
-      <button class="aspect-btn" id="btn-fit-fill" onclick="setVideoFit('fit-fill')">↔️ تمديد كامل</button>
     </div>
 
     <div class="player-box fit-contain" id="playerContainer"></div>
@@ -240,27 +233,32 @@
   let hls = null;
   let player = null;
   let currentMode = "fit-contain";
+  const modes = [
+    { cls: "fit-contain", label: "📐 أصلي" },
+    { cls: "fit-cover", label: "🔍 تكبير" },
+    { cls: "fit-fill", label: "↔️ تمديد" }
+  ];
+  let modeIndex = 0;
   const grid = document.getElementById("cardsGrid");
 
-  function setVideoFit(fitClass) {
-    currentMode = fitClass;
+  function applyVideoFit() {
+    const mode = modes[modeIndex];
+    currentMode = mode.cls;
     const box = document.getElementById("playerContainer");
     const plyrEl = box.querySelector(".plyr");
     box.classList.remove("fit-contain", "fit-cover", "fit-fill");
-    box.classList.add(fitClass);
+    box.classList.add(mode.cls);
     if (plyrEl) {
       plyrEl.classList.remove("fit-contain", "fit-cover", "fit-fill");
-      plyrEl.classList.add(fitClass);
+      plyrEl.classList.add(mode.cls);
     }
-    document.querySelectorAll(".aspect-btn").forEach(b => b.classList.remove("active"));
-    const activeBtn = document.getElementById("btn-" + fitClass);
-    if (activeBtn) activeBtn.classList.add("active");
+    const zBtn = document.getElementById("inPlayerZoomBtn");
+    if (zBtn) zBtn.textContent = mode.label;
   }
 
   function cycleZoom() {
-    if (currentMode === "fit-contain") setVideoFit("fit-cover");
-    else if (currentMode === "fit-cover") setVideoFit("fit-fill");
-    else setVideoFit("fit-contain");
+    modeIndex = (modeIndex + 1) % modes.length;
+    applyVideoFit();
   }
 
   function renderCards(cat = "all") {
@@ -350,13 +348,16 @@
         seekTime: 10
       });
       const plyrEl = container.querySelector(".plyr");
-      if (plyrEl) {
+      const controlsBar = container.querySelector(".plyr__controls");
+      if (plyrEl && controlsBar) {
         plyrEl.classList.add(currentMode);
         const zBtn = document.createElement("button");
-        zBtn.className = "zoom-float-btn";
-        zBtn.textContent = "🔍 حجم الصورة";
+        zBtn.type = "button";
+        zBtn.id = "inPlayerZoomBtn";
+        zBtn.className = "plyr-zoom-btn";
+        zBtn.textContent = modes[modeIndex].label;
         zBtn.onclick = (e) => { e.stopPropagation(); cycleZoom(); };
-        plyrEl.appendChild(zBtn);
+        controlsBar.insertBefore(zBtn, controlsBar.lastElementChild);
       }
     }
   }
