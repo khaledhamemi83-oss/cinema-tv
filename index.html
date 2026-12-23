@@ -80,7 +80,7 @@
       padding: 3px 10px; border-radius: 8px; font-size: 0.78rem;
     }
 
-    /* نافذة الحلقات */
+    /* نافذة الحلقات الخارجية (نفس الصورة الأولى) */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96);
       z-index: 100; padding: 16px; overflow-y: auto;
@@ -88,21 +88,32 @@
     .modal.open { display: block; }
     .modal-content { max-width: 950px; margin: 0 auto; }
     .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
     .close-btn {
       background: var(--red); color: #fff; border: none; padding: 8px 18px;
       border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold;
     }
 
-    /* المشغل السينمائي المخصص */
+    /* أزرار التحكم الخارجية في مقاس الصورة */
+    .outer-aspect-bar {
+      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .aspect-btn {
+      background: #1f222b; color: var(--text); border: 1px solid #353947;
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    .aspect-btn.active {
+      background: var(--gold); color: #000; font-weight: bold; border-color: var(--gold);
+    }
+
+    /* صندوق المشغل */
     .cinema-player {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
       background: #000; border-radius: 12px; overflow: hidden;
       margin-bottom: 18px; border: 1px solid #2c303d; direction: ltr;
       user-select: none;
     }
-    .cinema-player:fullscreen { border-radius: 0; border: none; width: 100vw; height: 100vh; }
     .cinema-player video {
       width: 100%; height: 100%; display: block;
     }
@@ -110,39 +121,53 @@
     .fit-cover video { object-fit: cover; }
     .fit-fill video { object-fit: fill; }
 
-    /* طبقة التحكم الشفافة */
+    /* إخفاء واجهة السينما في الوضع المصغر وإظهار أزرار المتصفح العادية */
+    .cinema-player:not(.is-fullscreen) .controls-overlay,
+    .cinema-player:not(.is-fullscreen) .aspect-menu,
+    .cinema-player:not(.is-fullscreen) .unlock-btn {
+      display: none !important;
+    }
+
+    /* وضع الدخول إلى المشغل (ملء الشاشة الكامل مثل الصورة الثانية) */
+    .cinema-player.is-fullscreen {
+      position: fixed !important; inset: 0 !important;
+      width: 100vw !important; height: 100vh !important;
+      aspect-ratio: unset !important; border-radius: 0 !important;
+      border: none !important; z-index: 9999 !important; margin: 0 !important;
+    }
+
+    /* طبقة التحكم السينمائية داخل ملء الشاشة */
     .controls-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.88) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.88) 100%);
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px 18px; transition: opacity 0.25s ease; z-index: 10;
+      padding: 16px 22px; transition: opacity 0.25s ease; z-index: 10;
     }
     .controls-overlay.hidden { opacity: 0; pointer-events: none; }
 
-    /* الشريط العلوي داخل المشغل */
     .player-top {
       display: flex; justify-content: space-between; align-items: center;
     }
     .top-left { display: flex; align-items: center; gap: 12px; }
     .back-arrow {
-      background: none; border: none; color: #fff; font-size: 1.5rem;
+      background: none; border: none; color: #fff; font-size: 1.6rem;
       cursor: pointer; padding: 4px 8px;
     }
-    .top-title { font-size: 1rem; font-weight: bold; color: #fff; }
-    .top-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-title { font-size: 1.05rem; font-weight: bold; color: #fff; }
+    .top-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 14px; }
     .top-icon-btn {
       background: none; border: none; color: #fff;
-      width: 36px; height: 36px; border-radius: 8px;
+      width: 38px; height: 38px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: 0.2s;
     }
     .top-icon-btn:hover, .top-icon-btn.active { background: rgba(255,255,255,0.15); color: #38bdf8; }
-    .top-icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .top-icon-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-    /* قائمة Aspect Ratio المنبثقة */
+    /* قائمة Aspect Ratio في الأعلى */
     .aspect-menu {
-      position: absolute; top: 56px; right: 18px; width: 215px;
+      position: absolute; top: 60px; right: 22px; width: 220px;
       background: #111318; border: 1px solid #2e3342; border-radius: 12px;
       padding: 8px 0; z-index: 30; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.85);
     }
@@ -163,50 +188,49 @@
 
     /* أزرار المنتصف (30 / 10 / تشغيل / 10 / 30) */
     .player-center {
-      display: flex; justify-content: center; align-items: center; gap: 22px;
+      display: flex; justify-content: center; align-items: center; gap: 24px;
     }
     .skip-btn {
       background: none; border: none; color: #fff; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 44px; height: 44px; position: relative; font-weight: bold;
+      width: 46px; height: 46px; position: relative; font-weight: bold;
     }
-    .skip-btn svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.2; }
+    .skip-btn svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 2.2; }
     .skip-num {
-      position: absolute; font-size: 0.65rem; font-weight: bold; color: #fff; top: 15px;
+      position: absolute; font-size: 0.68rem; font-weight: bold; color: #fff; top: 16px;
     }
     .play-main-btn {
       background: none; border: none; color: #fff; cursor: pointer;
-      width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
-      font-size: 2.4rem;
+      width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
     }
     .skip-btn:active, .play-main-btn:active { transform: scale(0.9); }
 
-    /* الشريط السفلي (أزرار الحلقة السابقة/التالية + شريط الوقت) */
+    /* الشريط السفلي (شريط التقدم + أزرار الحلقة السابقة والتالية) */
     .player-bottom-wrap {
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .slider-row {
       display: flex; align-items: center; gap: 10px;
     }
     .seek-slider {
-      flex: 1; accent-color: #fff; height: 4px; cursor: pointer;
+      flex: 1; accent-color: #fff; height: 5px; cursor: pointer;
     }
     .bottom-bar-info {
       display: flex; justify-content: space-between; align-items: center;
     }
-    .time-label { font-size: 0.8rem; color: #e5e7eb; min-width: 44px; }
+    .time-label { font-size: 0.85rem; color: #e5e7eb; min-width: 46px; }
     .ep-nav-group {
       display: flex; align-items: center; gap: 14px;
     }
     .ep-nav-btn {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 0.8rem;
-      font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; padding: 6px 14px; border-radius: 8px; font-size: 0.85rem;
+      font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;
     }
     .ep-nav-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
     .ep-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* زر فك القفل */
     .unlock-btn {
       position: absolute; top: 16px; right: 16px; z-index: 40;
       background: rgba(0,0,0,0.75); color: var(--gold); border: 1.5px solid var(--gold);
@@ -257,13 +281,21 @@
       <button class="close-btn" onclick="closeModal()">إغلاق ✕</button>
     </div>
 
-    <!-- المشغل السينمائي المتكامل -->
-    <div class="cinema-player fit-contain" id="cinemaBox" onclick="toggleControls(event)">
-      <video id="videoEl" playsinline preload="auto"></video>
+    <!-- أزرار التحكم الخارجية كما في الصورة الأولى -->
+    <div class="outer-aspect-bar">
+      <button class="aspect-btn active" id="outer-fit-contain" onclick="setAspect('fit-contain')">📐 الحجم الأصلي</button>
+      <button class="aspect-btn" id="outer-fit-cover" onclick="setAspect('fit-cover')">🔍 تكبير لملء الشاشة</button>
+      <button class="aspect-btn" id="outer-fit-fill" onclick="setAspect('fit-fill')">↔️ تمديد كامل</button>
+      <button class="aspect-btn" style="background:var(--red); border-color:var(--red); font-weight:bold;" onclick="enterFullCinema()">⛶ دخول المشغل</button>
+    </div>
+
+    <!-- صندوق المشغل (مصغر في الخارج / سينمائي كامل عند الدخول) -->
+    <div class="cinema-player fit-contain" id="cinemaBox" onclick="handleBoxClick(event)">
+      <video id="videoEl" controls playsinline preload="auto"></video>
 
       <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
 
-      <!-- قائمة Aspect Ratio في الأعلى -->
+      <!-- قائمة Aspect Ratio داخل المشغل -->
       <div class="aspect-menu" id="aspectMenu" onclick="event.stopPropagation()">
         <div class="aspect-menu-title">Aspect Ratio</div>
         <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
@@ -277,34 +309,29 @@
         </button>
       </div>
 
-      <!-- طبقة الأزرار -->
+      <!-- واجهة الأزرار داخل المشغل السينمائي -->
       <div class="controls-overlay" id="controlsOverlay">
-        <!-- الشريط العلوي -->
         <div class="player-top">
           <div class="top-left">
-            <button class="back-arrow" onclick="exitPlayer(event)">←</button>
+            <button class="back-arrow" onclick="exitFullCinema(event)">←</button>
             <div>
               <div class="top-title" id="playerShowTitle">اسم العمل</div>
               <div class="top-sub" id="playerEpSub">S1 · #1</div>
             </div>
           </div>
           <div class="top-actions">
-            <!-- زر تكبير الصورة (Aspect Ratio) -->
             <button class="top-icon-btn" title="Aspect Ratio" onclick="toggleAspectMenu(event)">
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 9h2v2M9 15H7v-2"/></svg>
             </button>
-            <!-- زر ملء الشاشة -->
-            <button class="top-icon-btn" title="Fullscreen" onclick="toggleFullscreen(event)">
+            <button class="top-icon-btn" title="خروج من ملء الشاشة" onclick="exitFullCinema(event)">
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="10" width="7" height="6" fill="currentColor"/></svg>
             </button>
-            <!-- زر القفل -->
             <button class="top-icon-btn" title="Lock" onclick="toggleLock(event)">
               <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- أزرار المنتصف (30 / 10 / تشغيل / 10 / 30) -->
         <div class="player-center">
           <button class="skip-btn" onclick="skipTime(-30, event)">
             <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
@@ -325,7 +352,6 @@
           </button>
         </div>
 
-        <!-- الشريط السفلي (شريط التقدم + أزرار الحلقة السابقة والتالية) -->
         <div class="player-bottom-wrap" onclick="event.stopPropagation()">
           <div class="slider-row">
             <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" oninput="seekVideo(this.value)" />
@@ -396,10 +422,12 @@
   let currentShow = null;
   let currentEpIndex = 0;
   let isLocked = false;
+  let isCinemaMode = false;
   let hideTimer = null;
 
   const grid = document.getElementById("cardsGrid");
   const video = document.getElementById("videoEl");
+  const cinemaBox = document.getElementById("cinemaBox");
   const overlay = document.getElementById("controlsOverlay");
   const aspectMenu = document.getElementById("aspectMenu");
 
@@ -477,8 +505,43 @@
       video.play();
     }
     document.getElementById("playPauseBtn").textContent = "❚❚";
+    if (isCinemaMode) showControlsTemporarily();
+  }
+
+  // الدخول إلى المشغل السينمائي الكامل
+  function enterFullCinema() {
+    isCinemaMode = true;
+    video.controls = false;
+    cinemaBox.classList.add("is-fullscreen");
+    if (cinemaBox.requestFullscreen) {
+      cinemaBox.requestFullscreen().then(() => {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      }).catch(() => {});
+    }
     showControlsTemporarily();
   }
+
+  // الخروج من المشغل والعودة للواجهة الخارجية
+  function exitFullCinema(e) {
+    if (e) e.stopPropagation();
+    isCinemaMode = false;
+    isLocked = false;
+    document.getElementById("unlockBtn").style.display = "none";
+    aspectMenu.classList.remove("open");
+    cinemaBox.classList.remove("is-fullscreen");
+    video.controls = true;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && isCinemaMode) {
+      exitFullCinema();
+    }
+  });
 
   function nextEpisode(e) {
     if (e) e.stopPropagation();
@@ -519,9 +582,12 @@
   }
 
   function setAspect(modeClass) {
-    const box = document.getElementById("cinemaBox");
-    box.classList.remove("fit-contain", "fit-cover", "fit-fill");
-    box.classList.add(modeClass);
+    cinemaBox.classList.remove("fit-contain", "fit-cover", "fit-fill");
+    cinemaBox.classList.add(modeClass);
+
+    document.querySelectorAll(".outer-aspect-bar .aspect-btn").forEach(b => b.classList.remove("active"));
+    const outerBtn = document.getElementById("outer-" + modeClass);
+    if (outerBtn) outerBtn.classList.add("active");
 
     document.querySelectorAll(".aspect-option").forEach(opt => {
       opt.classList.remove("selected");
@@ -533,18 +599,7 @@
       activeOpt.querySelector(".check").textContent = "✓";
     }
     aspectMenu.classList.remove("open");
-    showControlsTemporarily();
-  }
-
-  function toggleFullscreen(e) {
-    if (e) e.stopPropagation();
-    const box = document.getElementById("cinemaBox");
-    if (!document.fullscreenElement) {
-      if (box.requestFullscreen) box.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-    } else {
-      if (document.exitFullscreen) document.exitFullscreen();
-    }
+    if (isCinemaMode) showControlsTemporarily();
   }
 
   function toggleLock(e) {
@@ -561,7 +616,8 @@
     }
   }
 
-  function toggleControls(e) {
+  function handleBoxClick(e) {
+    if (!isCinemaMode) return;
     if (isLocked) {
       const uBtn = document.getElementById("unlockBtn");
       uBtn.style.display = uBtn.style.display === "none" ? "block" : "none";
@@ -579,20 +635,14 @@
   }
 
   function showControlsTemporarily() {
-    if (isLocked) return;
+    if (isLocked || !isCinemaMode) return;
     overlay.classList.remove("hidden");
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       if (!video.paused && !aspectMenu.classList.contains("open")) {
         overlay.classList.add("hidden");
       }
-    }, 3500);
-  }
-
-  function exitPlayer(e) {
-    if (e) e.stopPropagation();
-    if (document.fullscreenElement) document.exitFullscreen();
-    else closeModal();
+    }, 4000);
   }
 
   function formatTime(sec) {
@@ -619,6 +669,7 @@
   }
 
   function closeModal() {
+    exitFullCinema();
     video.pause();
     video.src = "";
     if (hls) { hls.destroy(); hls = null; }
