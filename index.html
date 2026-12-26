@@ -385,7 +385,6 @@
 </head>
 <body>
 
-<!-- 1. الهيدر العلوي -->
 <header>
   <div class="header-right">
     <button class="user-chip" onclick="openAuthModal()">
@@ -397,18 +396,14 @@
   <div style="font-weight:bold; color:var(--red); font-size:1.15rem;">▶ سينما الترفيه</div>
 </header>
 
-<!-- شريط البحث المباشر في الصفحة الرئيسية -->
 <div class="home-search-wrap">
   <span class="search-ico-inside">🔍</span>
   <input type="text" class="home-search-input" id="homeSearchInput" placeholder="ابحث عن كرتون، أنمي، مسلسل، أو فيلم..." oninput="handleHomeSearch(this.value)" />
 </div>
 
-<!-- المحتوى الرئيسي -->
 <main id="homeMainContent">
-  <!-- الكروت المتحركة في الأعلى -->
   <div class="hero-carousel" id="heroCarousel"></div>
 
-  <!-- قسم الأنمي -->
   <section class="cat-section" id="sec-anime">
     <div class="cat-header">
       <div class="cat-title">أنمي مدبلج ومترجم</div>
@@ -417,7 +412,6 @@
     <div class="horizontal-row" id="row-anime"></div>
   </section>
 
-  <!-- قسم الكرتون -->
   <section class="cat-section" id="sec-cartoon">
     <div class="cat-header">
       <div class="cat-title">كرتون زمان</div>
@@ -426,7 +420,6 @@
     <div class="horizontal-row" id="row-cartoon"></div>
   </section>
 
-  <!-- قسم المسلسلات -->
   <section class="cat-section" id="sec-series">
     <div class="cat-header">
       <div class="cat-title">مسلسلات</div>
@@ -435,7 +428,6 @@
     <div class="horizontal-row" id="row-series"></div>
   </section>
 
-  <!-- قسم الأفلام -->
   <section class="cat-section" id="sec-movies">
     <div class="cat-header">
       <div class="cat-title">أفلام</div>
@@ -445,10 +437,8 @@
   </section>
 </main>
 
-<!-- نتائج البحث المباشر -->
 <div class="search-results-grid" id="searchResultsGrid" style="display:none;"></div>
 
-<!-- شريط التنقل السفلي -->
 <nav class="bottom-nav">
   <button class="nav-tab active" onclick="filterByTab('all', this)">
     <span class="n-ico">🏠</span><span>الرئيسية</span>
@@ -467,7 +457,6 @@
   </button>
 </nav>
 
-<!-- نافذة إنشاء حساب وتسجيل الدخول -->
 <div class="auth-modal" id="authModal" onclick="closeAuthModal()">
   <div class="auth-box" onclick="event.stopPropagation()">
     <button class="auth-close" onclick="closeAuthModal()">✕</button>
@@ -503,7 +492,6 @@
   </div>
 </div>
 
-<!-- شاشة تفاصيل العمل -->
 <div class="view-screen" id="detailsScreen">
   <div class="details-container">
     <div class="banner-wrap" id="detBanner">
@@ -573,7 +561,6 @@
   </div>
 </div>
 
-<!-- شاشة قائمة الحلقات -->
 <div class="view-screen" id="episodesScreen">
   <div class="ep-top-bar">
     <div class="ep-bar-right">
@@ -598,7 +585,6 @@
   </button>
 </div>
 
-<!-- المشغل السينمائي الكامل -->
 <div class="cinema-player fit-contain" id="cinemaBox" onclick="handleBoxClick(event)">
   <video id="videoEl" playsinline preload="auto"></video>
 
@@ -674,16 +660,16 @@
     </div>
   </div>
 </div>
-
 <script>
   const ARCHIVE_BASE = "https://" + "archive.org";
 
-  function buildArchiveSeason(itemId, count) {
+  function buildArchiveSeason(itemId, count, skipNumbers = []) {
     const list = [];
     for (let i = 1; i <= count; i++) {
+      if (skipNumbers.includes(i)) continue;
       const num = String(i).padStart(2, "0");
       list.push({
-        index: i - 1,
+        index: list.length,
         number: i,
         name: "الحلقة " + i,
         url: ARCHIVE_BASE + "/download/" + itemId + "/" + num + ".mp4"
@@ -693,23 +679,6 @@
   }
 
   const LIBRARY = [
-    {
-      id: "dbz_dub",
-      title: "دراغون بول زد مدبلج",
-      category: "anime",
-      year: "1996",
-      status: "مكتمل",
-      rating: "9.2",
-      imdbScore: "8.8",
-      imdbVotes: "145,200",
-      rank: "#85",
-      seasonLabel: "الجزء الأول - دبلجة عربي",
-      genres: ["أكشن", "فنون قتالية", "مغامرات", "خيال", "شونين"],
-      color: "linear-gradient(135deg, #d97706, #7c2d12)",
-      poster: ARCHIVE_BASE + "/services/img/DBZAraDub",
-      featured: true,
-      episodes: buildArchiveSeason("DBZAraDub", 104)
-    },
     {
       id: "abtal_kora",
       title: "أبطال الكرة",
@@ -723,9 +692,43 @@
       seasonLabel: "الموسم الأول - مدبلج عربي",
       genres: ["أكشن", "رياضي", "مغامرات", "قوى خارقة"],
       color: "linear-gradient(135deg, #1d4ed8, #f59e0b)",
-      poster: ARCHIVE_BASE + "/services/img/abtal_kora_s1",
+      poster: "images.jpeg",
       featured: true,
-      episodes: buildArchiveSeason("abtal_kora_s1",52)
+      episodes: buildArchiveSeason("abtal_kora_s1", 52)
+    },
+    {
+      id: "dragon_booster_s1",
+      title: "دراغون بوستر",
+      category: "cartoon",
+      year: "2004",
+      status: "مكتمل",
+      rating: "8.9",
+      imdbScore: "7.3",
+      imdbVotes: "3,400",
+      rank: "#240",
+      seasonLabel: "الموسم الأول - مدبلج عربي",
+      genres: ["أكشن", "سباقات", "تنانين", "خيال علمي"],
+      color: "linear-gradient(135deg, #ea580c, #1e1b4b)",
+      poster: "dragon.jpg",
+      featured: true,
+      episodes: buildArchiveSeason("dragon_booster_s1", 26)
+    },
+    {
+      id: "almaaraka_alhasima_s1",
+      title: "المعركة الحاسمة",
+      category: "anime",
+      year: "2013",
+      status: "مكتمل",
+      rating: "8.7",
+      imdbScore: "7.1",
+      imdbVotes: "1,850",
+      rank: "#290",
+      seasonLabel: "الموسم الأول - مدبلج عربي",
+      genres: ["أكشن", "مغامرات", "مبارزة", "قوى خارقة"],
+      color: "linear-gradient(135deg, #dc2626, #111827)",
+      poster: "maaraka.jpeg",
+      featured: true,
+      episodes: buildArchiveSeason("almaaraka_alhasima_s1", 26, [9])
     },
     {
       id: "hazim",
@@ -741,7 +744,7 @@
       genres: ["أكشن", "خيال علمي", "مغامرات", "دراما"],
       color: "linear-gradient(135deg, #b91c1c, #241b34)",
       poster: "",
-      featured: true,
+      featured: false,
       episodes: []
     },
     {
@@ -775,7 +778,7 @@
       genres: ["أكشن", "مغامرات", "عائلي", "كوميدي"],
       color: "linear-gradient(135deg, #ca8a04, #2d2013)",
       poster: "",
-      featured: true,
+      featured: false,
       episodes: []
     },
     {
@@ -813,6 +816,7 @@
       episodes: []
     }
   ];
+
   let hls = null;
   let currentShow = null;
   let currentEpIndex = 0;
@@ -1006,7 +1010,6 @@
       });
     }
   }
-
   function openDetails(item) {
     currentShow = item;
     const bgStyle = item.poster ? `url('${item.poster}')` : item.color;
@@ -1141,7 +1144,7 @@
     const data = getAppData();
     const fab = document.getElementById("lastWatchedFab");
     if (currentShow && data.last && typeof data.last[currentShow.id] === "number") {
-      const epNum = data.last[currentShow.id] + 1;
+      const epNum = currentShow.episodes[data.last[currentShow.id]]?.number || (data.last[currentShow.id] + 1);
       fab.querySelector("span:last-child").textContent = "أكمل من الحلقة " + epNum;
       fab.classList.add("visible");
     } else {
@@ -1163,7 +1166,7 @@
     markEpisodeWatched(index);
 
     document.getElementById("playerShowTitle").textContent = currentShow.title;
-    document.getElementById("playerEpSub").textContent = "S1 · #" + (index + 1) + " (" + ep.name + ")";
+    document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
     document.getElementById("prevEpBtn").disabled = (index === 0);
     document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
 
