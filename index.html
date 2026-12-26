@@ -384,7 +384,6 @@
   </style>
 </head>
 <body>
-
 <header>
   <div class="header-right">
     <button class="user-chip" onclick="openAuthModal()">
@@ -731,23 +730,23 @@
       episodes: buildArchiveSeason("almaaraka_alhasima_s1", 26, [9])
     },
     {
-   id: "avatar_s1",
-   title: "أفاتار: مسخر الهواء الأخير",
-   category: "cartoon",
-   year: "2005",
-   status: "مستمر",
-   rating: "9.5",
-   imdbScore: "9.3",
-   imdbVotes: "390,000",
-   rank: "#7",
-   seasonLabel: "الموسم الأول - مدبلج عربي",
-   genres: ["أكشن", "مغامرات", "خيال", "فنون قتالية"],
-   color: "linear-gradient(135deg, #0284c7, #f59e0b)",
-   poster: ARCHIVE_BASE + "/services/img/avatar_s1",
-   featured: true,
-   episodes: buildArchiveSeason("avatar_s1", 10)
- },
-
+      id: "avatar_s1",
+      title: "أفاتار: مسخر الهواء الأخير",
+      category: "cartoon",
+      year: "2005",
+      status: "مستمر",
+      rating: "9.5",
+      imdbScore: "9.3",
+      imdbVotes: "390,000",
+      rank: "#7",
+      seasonLabel: "الموسم الأول - مدبلج عربي",
+      genres: ["أكشن", "مغامرات", "خيال", "فنون قتالية"],
+      color: "linear-gradient(135deg, #0284c7, #f59e0b)",
+      poster: ARCHIVE_BASE + "/services/img/avatar_s1",
+      featured: true,
+      episodes: buildArchiveSeason("avatar_s1", 10)
+    },
+    {
       id: "hazim",
       title: "هزيم الرعد",
       category: "anime",
@@ -1188,17 +1187,7 @@
     document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
 
     if (hls) { hls.destroy(); hls = null; }
-    if (ep.url.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
-      hls = new Hls();
-      hls.loadSource(ep.url);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
-    } else {
-      video.src = ep.url;
-      video.play();
-    }
 
-    document.getElementById("playPauseBtn").textContent = "❚❚";
     cinemaBox.classList.add("open");
     if (cinemaBox.requestFullscreen) {
       cinemaBox.requestFullscreen().then(() => {
@@ -1207,6 +1196,36 @@
         }
       }).catch(() => {});
     }
+
+    if (ep.url.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(ep.url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(() => {
+          video.muted = true;
+          video.play().then(() => { video.muted = false; }).catch(() => {});
+        });
+      });
+    } else {
+      video.src = ep.url;
+      video.muted = false;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          document.getElementById("playPauseBtn").textContent = "❚❚";
+        }).catch(() => {
+          video.muted = true;
+          video.play().then(() => {
+            setTimeout(() => { video.muted = false; }, 300);
+            document.getElementById("playPauseBtn").textContent = "❚❚";
+          }).catch(() => {
+            document.getElementById("playPauseBtn").textContent = "▶";
+          });
+        });
+      }
+    }
+
     showControlsTemporarily();
   }
 
@@ -1340,6 +1359,14 @@
   });
 
   video.addEventListener("ended", () => nextEpisode());
+
+  document.addEventListener("keydown", (e) => {
+    if (!cinemaBox.classList.contains("open")) return;
+    if (e.key === "ArrowRight") skipTime(10, e);
+    else if (e.key === "ArrowLeft") skipTime(-10, e);
+    else if (e.key === "Enter" || e.key === " ") togglePlay(e);
+    else if (e.key === "Escape" || e.key === "Backspace") exitCinemaPlayer(e);
+  });
 
   function seekVideo(val) {
     if (video.duration) {
