@@ -233,7 +233,6 @@
     .imdb-stats { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
     .imdb-val { font-size: 1.1rem; font-weight: 800; }
     .imdb-lbl { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; font-weight: bold; }
-
     .tags-card {
       margin: 12px 20px; background: var(--card); border: 1px solid #262a36;
       border-radius: 14px; padding: 16px;
@@ -455,7 +454,6 @@
     <span class="n-ico">🎬</span><span>أفلام</span>
   </button>
 </nav>
-
 <div class="auth-modal" id="authModal" onclick="closeAuthModal()">
   <div class="auth-box" onclick="event.stopPropagation()">
     <button class="auth-close" onclick="closeAuthModal()">✕</button>
@@ -644,6 +642,10 @@
       </button>
     </div>
 
+    <button id="skipIntroBtn" onclick="skipIntro(event)" style="display:none; position:absolute; bottom:85px; left:20px; z-index:45; background:rgba(0,0,0,0.82); color:var(--gold); border:1.5px solid var(--gold); padding:10px 18px; border-radius:10px; font-weight:bold; font-size:0.9rem; cursor:pointer;">
+      تخطي الشارة ⏭️
+    </button>
+
     <div class="player-bottom-wrap" onclick="event.stopPropagation()">
       <div class="slider-row">
         <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" oninput="seekVideo(this.value)" />
@@ -660,9 +662,9 @@
   </div>
 </div>
 <script>
-  const ARCHIVE_BASE = "https://" + "archive.org";
+  const ARCHIVE_BASE = "https://" + "archive." + "org";
 
-  function buildArchiveSeason(itemId, count, skipNumbers = []) {
+  function buildArchiveSeason(itemId, count, skipNumbers = [], prefix = "") {
     const list = [];
     for (let i = 1; i <= count; i++) {
       if (skipNumbers.includes(i)) continue;
@@ -671,13 +673,31 @@
         index: list.length,
         number: i,
         name: "الحلقة " + i,
-        url: ARCHIVE_BASE + "/download/" + itemId + "/" + num + ".mp4"
+        url: ARCHIVE_BASE + "/download/" + itemId + "/" + prefix + num + ".mp4"
       });
     }
     return list;
   }
 
   const LIBRARY = [
+    {
+      id: "beyblade_metal_s1",
+      title: "بي بليد المعركة الحديدية",
+      category: "anime",
+      year: "2009",
+      status: "مكتمل",
+      rating: "9.1",
+      imdbScore: "7.8",
+      imdbVotes: "14,500",
+      rank: "#45",
+      seasonLabel: "الموسم الأول - مدبلج عربي",
+      genres: ["أكشن", "مغامرات", "رياضة", "مبارزة"],
+      color: "linear-gradient(135deg, #0b3c78, #1e1b4b)",
+      poster: "bidyed.jpg",
+      introUrl: ARCHIVE_BASE + "/download/bb_metal_s1_ar/Entro.mp4",
+      featured: true,
+      episodes: buildArchiveSeason("bb_metal_s1_ar", 51, [], "ep")
+    },
     {
       id: "abtal_kora",
       title: "أبطال الكرة",
@@ -832,7 +852,6 @@
       episodes: []
     }
   ];
-
   let hls = null;
   let currentShow = null;
   let currentEpIndex = 0;
@@ -841,6 +860,8 @@
   let hideTimer = null;
   let isRegisterMode = true;
   let carouselInterval = null;
+  let isPlayingIntro = false;
+  let pendingEpisodeUrl = "";
 
   const video = document.getElementById("videoEl");
   const cinemaBox = document.getElementById("cinemaBox");
@@ -872,7 +893,7 @@
     if (data.user && data.user.name) {
       formView.style.display = "none";
       profView.style.display = "block";
-      document.getElementById("profName").textContent = "أهلاً بك، " + data.user.name;
+      document.getElementById("profName").textContent = "أهلاً " + data.user.name;
       document.getElementById("profEmail").textContent = data.user.email || "";
       const favCount = Object.values(data.favs || {}).filter(Boolean).length;
       let watchedTotal = 0;
@@ -1026,6 +1047,7 @@
       });
     }
   }
+
   function openDetails(item) {
     currentShow = item;
     const bgStyle = item.poster ? `url('${item.poster}')` : item.color;
@@ -1175,31 +1197,12 @@
     startCinemaEpisode(idx);
   }
 
-  function startCinemaEpisode(index) {
-    if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
-    currentEpIndex = index;
-    const ep = currentShow.episodes[index];
-    markEpisodeWatched(index);
-
-    document.getElementById("playerShowTitle").textContent = currentShow.title;
-    document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
-    document.getElementById("prevEpBtn").disabled = (index === 0);
-    document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
-
+  function playStreamUrl(streamUrl) {
     if (hls) { hls.destroy(); hls = null; }
 
-    cinemaBox.classList.add("open");
-    if (cinemaBox.requestFullscreen) {
-      cinemaBox.requestFullscreen().then(() => {
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock("landscape").catch(() => {});
-        }
-      }).catch(() => {});
-    }
-
-    if (ep.url.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
+    if (streamUrl.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
       hls = new Hls();
-      hls.loadSource(ep.url);
+      hls.loadSource(streamUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         video.play().catch(() => {
@@ -1208,7 +1211,7 @@
         });
       });
     } else {
-      video.src = ep.url;
+      video.src = streamUrl;
       video.muted = false;
       const playPromise = video.play();
       if (playPromise !== undefined) {
@@ -1225,6 +1228,52 @@
         });
       }
     }
+  }
+
+  function skipIntro(e) {
+    if (e) e.stopPropagation();
+    isPlayingIntro = false;
+    const skipBtn = document.getElementById("skipIntroBtn");
+    if (skipBtn) skipBtn.style.display = "none";
+    const ep = currentShow.episodes[currentEpIndex];
+    document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
+    playStreamUrl(pendingEpisodeUrl);
+    showControlsTemporarily();
+  }
+
+  function startCinemaEpisode(index) {
+    if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
+    currentEpIndex = index;
+    const ep = currentShow.episodes[index];
+    markEpisodeWatched(index);
+
+    document.getElementById("playerShowTitle").textContent = currentShow.title;
+    document.getElementById("prevEpBtn").disabled = (index === 0);
+    document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
+
+    cinemaBox.classList.add("open");
+    if (cinemaBox.requestFullscreen) {
+      cinemaBox.requestFullscreen().then(() => {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      }).catch(() => {});
+    }
+
+    pendingEpisodeUrl = ep.url;
+    const skipBtn = document.getElementById("skipIntroBtn");
+
+    if (currentShow.introUrl) {
+      isPlayingIntro = true;
+      document.getElementById("playerEpSub").textContent = "شارة البداية · " + ep.name;
+      if (skipBtn) skipBtn.style.display = "block";
+      playStreamUrl(currentShow.introUrl);
+    } else {
+      isPlayingIntro = false;
+      if (skipBtn) skipBtn.style.display = "none";
+      document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
+      playStreamUrl(ep.url);
+    }
 
     showControlsTemporarily();
   }
@@ -1232,6 +1281,9 @@
   function exitCinemaPlayer(e) {
     if (e) e.stopPropagation();
     isLocked = false;
+    isPlayingIntro = false;
+    const skipBtn = document.getElementById("skipIntroBtn");
+    if (skipBtn) skipBtn.style.display = "none";
     document.getElementById("unlockBtn").style.display = "none";
     aspectMenu.classList.remove("open");
     video.pause();
@@ -1358,7 +1410,13 @@
     }
   });
 
-  video.addEventListener("ended", () => nextEpisode());
+  video.addEventListener("ended", () => {
+    if (isPlayingIntro) {
+      skipIntro();
+    } else {
+      nextEpisode();
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (!cinemaBox.classList.contains("open")) return;
