@@ -1245,6 +1245,7 @@
     if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
     currentEpIndex = index;
     const ep = currentShow.episodes[index];
+    if (ep && ep.url) ep.url = ep.url.replace("https://archive.org", "https://cinema.khammassikhalil95.workers.dev");
     markEpisodeWatched(index);
 
     document.getElementById("playerShowTitle").textContent = currentShow.title;
