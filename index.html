@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سينما الترفيه - مكتبتي الخاصة</title>
+  <title>سينما الترفيه - مكتبة الكرتون والأنمي</title>
   <script>
     const hlsScript = document.createElement("script");
     hlsScript.src = "https://" + "cdn.jsdelivr.net/npm/hls.js@latest";
@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #0b0c10;
-      --card: #161820;
+      --card: #181820;
       --card-light: #1f222d;
       --gold: #f5b400;
       --red: #e50914;
@@ -20,23 +20,26 @@
       --text: #ffffff;
       --muted: #9ca3af;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
 
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; background: rgba(11, 12, 16, 0.95);
-      border-bottom: 1px solid #1f222c; position: sticky; top: 0; z-index: 60;
+      padding: 12px 16px; background: rgba(11, 12, 16, 0.85);
+      border-bottom: 1px solid #1f222d; position: sticky; top: 0; z-index: 60;
       backdrop-filter: blur(8px);
     }
+
     .header-right { display: flex; align-items: center; gap: 10px; }
     .vip-pill {
       border: 1.5px solid var(--gold); color: var(--gold);
       background: rgba(245, 180, 0, 0.08); padding: 4px 12px;
       border-radius: 20px; font-size: 0.8rem; font-weight: bold;
     }
+
     .user-chip {
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 8px;
       background: #1a1d26; border: 1px solid #2b303e;
       padding: 5px 12px; border-radius: 20px; color: #fff;
       font-size: 0.85rem; font-weight: bold; cursor: pointer;
@@ -46,7 +49,7 @@
     .home-search-wrap { padding: 10px 16px 4px; position: relative; }
     .home-search-input {
       width: 100%; padding: 11px 40px 11px 16px; border-radius: 14px;
-      background: #161820; border: 1.5px solid #282c3a; color: #fff;
+      background: #161820; border: 1.5px solid #262c3a; color: #fff;
       font-size: 0.95rem; outline: none; transition: 0.2s;
     }
     .home-search-input:focus { border-color: var(--gold); }
@@ -59,12 +62,12 @@
     }
     .hero-carousel::-webkit-scrollbar { display: none; }
     .hero-slide {
-      flex: 0 0 68%; max-width: 260px; height: 320px;
+      flex: 0 0 82%; max-width: 360px; height: 320px;
       border-radius: 20px; position: relative; overflow: hidden;
       scroll-snap-align: center; cursor: pointer;
       border: 2px solid #2a2f3d; transition: transform 0.25s;
       background-size: cover; background-position: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     }
     .hero-slide:hover { transform: scale(1.03); border-color: var(--gold); }
     .hero-slide-grad {
@@ -82,31 +85,31 @@
     .hero-slide-title { font-size: 1.15rem; font-weight: bold; color: #fff; }
 
     .cat-section { margin-top: 18px; }
-    .cat-header { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 10px; }
+    .cat-header { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 10px; }
     .cat-title { font-size: 1.15rem; font-weight: bold; display: flex; align-items: center; gap: 8px; }
     .cat-title::before { content: ""; width: 4px; height: 18px; background: var(--gold); border-radius: 4px; }
     .cat-more { color: var(--gold); font-size: 0.85rem; font-weight: bold; background: none; border: none; cursor: pointer; }
 
-    .horizontal-row { display: flex; gap: 12px; padding: 0 18px 6px; overflow-x: auto; scrollbar-width: none; }
+    .horizontal-row { display: flex; gap: 12px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
     .horizontal-row::-webkit-scrollbar { display: none; }
 
-    .poster-card { flex: 0 0 128px; cursor: pointer; transition: 0.2s; }
+    .poster-card { flex: 0 0 125px; cursor: pointer; transition: 0.2s; }
     .poster-card:hover { transform: translateY(-4px); }
     .poster-thumb {
-      width: 128px; height: 178px; border-radius: 14px;
+      width: 125px; height: 175px; border-radius: 14px;
       background-size: cover; background-position: center;
       border: 1.5px solid #262a36; position: relative; overflow: hidden;
       display: flex; align-items: flex-end; justify-content: center;
     }
     .poster-card:hover .poster-thumb { border-color: var(--gold); }
     .ep-pill-overlay {
-      background: rgba(229, 9, 20, 0.9); color: #fff;
-      font-size: 0.7rem; font-weight: bold; padding: 2px 8px;
+      background: rgba(220, 0, 20, 0.9); color: #fff;
+      font-size: 0.7rem; font-weight: bold; padding: 3px 8px;
       border-radius: 8px; margin-bottom: 8px;
     }
     .soon-pill-overlay {
-      background: rgba(24, 26, 32, 0.88); color: var(--muted);
-      font-size: 0.7rem; padding: 2px 8px; border-radius: 8px; margin-bottom: 8px;
+      background: rgba(24, 24, 32, 0.88); color: var(--muted);
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 8px; margin-bottom: 8px;
     }
     .poster-name {
       margin-top: 7px; font-size: 0.88rem; font-weight: bold;
@@ -115,7 +118,7 @@
 
     .search-results-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 14px; padding: 16px 18px;
+      gap: 14px; padding: 16px 16px;
     }
 
     .bottom-nav {
@@ -137,12 +140,12 @@
     }
     .auth-modal.open { display: flex; }
     .auth-box {
-      background: #161820; border: 1.5px solid #2c3140; border-radius: 20px;
+      background: #161820; border: 1.5px solid #2b3140; border-radius: 20px;
       width: 100%; max-width: 400px; padding: 24px; position: relative;
     }
     .auth-close {
       position: absolute; top: 14px; left: 16px; background: none; border: none;
-      color: var(--muted); font-size: 1.3rem; cursor: pointer;
+      color: var(--muted); font-size: 1.4rem; cursor: pointer;
     }
     .auth-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 6px; color: var(--gold); }
     .auth-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
@@ -166,7 +169,7 @@
 
     .view-screen {
       display: none; position: fixed; inset: 0; background: var(--bg);
-      z-index: 100; overflow-y: auto; padding-bottom: 30px;
+      z-index: 100; overflow-y: auto; padding-bottom: 50px;
     }
     .view-screen.open { display: block; }
     .details-container { max-width: 750px; margin: 0 auto; }
@@ -192,18 +195,18 @@
     }
     .mini-poster {
       width: 110px; height: 155px; border-radius: 14px;
-      border: 2px solid #2e3342; background-size: cover; background-position: center;
+      border: 2px solid #2a2f3d; background-size: cover; background-position: center;
       flex-shrink: 0; box-shadow: 0 8px 20px rgba(0,0,0,0.7);
     }
     .hero-text { padding-bottom: 6px; }
-    .hero-title { font-size: 1.35rem; font-weight: bold; margin-bottom: 8px; }
-    .hero-meta { color: #38bdf8; font-size: 0.9rem; font-weight: bold; margin-bottom: 4px; }
-    .hero-sub { color: var(--muted); font-size: 0.88rem; }
+    .hero-title { font-size: 1.35rem; font-weight: bold; margin-bottom: 6px; }
+    .hero-meta { color: #90bdf8; font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; }
+    .hero-sub { color: var(--muted); font-size: 0.85rem; }
 
     .action-row-main { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; padding: 18px 20px 10px; }
     .rating-box {
-      background: var(--card); border: 1px solid #2a2e3b; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--card); border: 1px solid #262a36; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
       padding: 14px; font-size: 1.2rem; font-weight: bold;
     }
     .watch-primary-btn {
@@ -239,22 +242,22 @@
     }
     .tags-header { font-size: 1rem; font-weight: bold; margin-bottom: 12px; color: #e5e7eb; }
     .tags-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag-pill { background: #272b36; color: #d1d5db; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
+    .tag-pill { background: #272b38; color: #d1d5db; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
 
     .ep-top-bar {
       position: sticky; top: 0; background: #14161c; z-index: 20;
-      padding: 14px 18px; border-bottom: 1px solid #262a36;
+      padding: 14px 16px; border-bottom: 1px solid #262a36;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .ep-bar-right { display: flex; align-items: center; gap: 12px; }
     .ep-bar-title { font-size: 1.1rem; font-weight: bold; }
     .ep-bar-actions { display: flex; align-items: center; gap: 14px; }
     .bar-icon-btn { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
-    .ep-search-box { display: none; padding: 10px 18px; background: #181a20; border-bottom: 1px solid #262a36; }
+    .ep-search-box { display: none; padding: 10px 16px; background: #181a20; border-bottom: 1px solid #262a36; }
     .ep-search-box.open { display: block; }
     .ep-search-input {
       width: 100%; padding: 10px 14px; border-radius: 10px;
-      background: #0f1014; border: 1px solid #323644; color: #fff; font-size: 0.95rem;
+      background: #0f1014; border: 1px solid #323846; color: #fff; font-size: 0.95rem;
     }
 
     .episodes-rows-list {
@@ -263,7 +266,7 @@
     }
     .ep-row-card {
       background: var(--card); border: 1px solid #262a36; border-radius: 14px;
-      padding: 8px 12px 8px 14px; display: flex; align-items: center;
+      padding: 10px 12px 10px 14px; display: flex; align-items: center;
       justify-content: space-between; cursor: pointer; transition: 0.2s;
     }
     .ep-row-card:hover { border-color: var(--gold); background: #1e2129; }
@@ -275,7 +278,7 @@
     }
     .ep-thumb::after {
       content: "▶"; color: rgba(255,255,255,0.85); font-size: 1rem;
-      background: rgba(0,0,0,0.45); width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(0,0,0,0.45); width: 28px; height: 28px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
     }
     .ep-row-name { font-size: 1.05rem; font-weight: bold; }
@@ -292,7 +295,7 @@
       background: var(--gold); color: #000; border: none;
       padding: 12px 18px; border-radius: 30px; font-size: 0.95rem;
       font-weight: bold; cursor: pointer; display: none;
-      align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.75);
+      align-items: center; gap: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.75);
     }
     .last-watched-fab.visible { display: flex; }
 
@@ -309,7 +312,7 @@
 
     .controls-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.88) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0.88) 100%);
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 16px 22px; transition: opacity 0.25s ease; z-index: 10;
     }
@@ -326,35 +329,35 @@
       border-radius: 8px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: 0.2s;
     }
-    .top-icon-btn:hover, .top-icon-btn.active { background: rgba(255,255,255,0.15); color: #38bdf8; }
+    .top-icon-btn:hover, .top-icon-btn.active { background: rgba(255,255,255,0.15); color: #90bdf8; }
     .top-icon-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; }
 
     .aspect-menu {
       position: absolute; top: 60px; right: 22px; width: 220px;
-      background: #111318; border: 1px solid #2e3342; border-radius: 12px;
-      padding: 8px 0; z-index: 30; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.85);
+      background: #111318; border: 1px solid #262a36; border-radius: 12px;
+      padding: 6px 0; z-index: 30; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.85);
     }
     .aspect-menu.open { display: block; }
     .aspect-menu-title {
-      padding: 10px 16px; font-size: 0.95rem; font-weight: bold; color: #fff;
+      padding: 10px 16px; font-size: 0.85rem; font-weight: bold; color: #fff;
       border-bottom: 1px solid #232733; margin-bottom: 4px;
     }
     .aspect-option {
       display: flex; justify-content: space-between; align-items: center;
       width: 100%; padding: 11px 16px; background: none; border: none;
-      color: #cbd5e1; font-size: 0.9rem; cursor: pointer; text-align: left;
+      color: #d1d5db; font-size: 0.9rem; cursor: pointer; text-align: left;
     }
     .aspect-option .opt-left { display: flex; align-items: center; gap: 10px; }
-    .aspect-option.selected { background: rgba(14, 165, 233, 0.22); color: #38bdf8; font-weight: bold; }
+    .aspect-option.selected { background: rgba(14, 165, 233, 0.22); color: #90bdf8; font-weight: bold; }
 
     .player-center { display: flex; justify-content: center; align-items: center; gap: 24px; }
     .skip-btn {
       background: none; border: none; color: #fff; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 46px; height: 46px; position: relative; font-weight: bold;
+      width: 48px; height: 48px; position: relative; font-weight: bold;
     }
-    .skip-btn svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 2.2; }
-    .skip-num { position: absolute; font-size: 0.68rem; font-weight: bold; color: #fff; top: 16px; }
+    .skip-btn svg { width: 38px; height: 38px; fill: none; stroke: #fff; stroke-width: 2.2; }
+    .skip-num { position: absolute; font-size: 0.65rem; font-weight: bold; color: #fff; top: 18px; }
     .play-main-btn {
       background: none; border: none; color: #fff; cursor: pointer;
       width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
@@ -365,7 +368,7 @@
     .slider-row { display: flex; align-items: center; gap: 10px; }
     .seek-slider { flex: 1; accent-color: #fff; height: 5px; cursor: pointer; }
     .bottom-bar-info { display: flex; justify-content: space-between; align-items: center; }
-    .time-label { font-size: 0.85rem; color: #e5e7eb; min-width: 46px; }
+    .time-label { font-size: 0.85rem; color: #e5e7eb; min-width: 45px; }
     .ep-nav-group { display: flex; align-items: center; gap: 14px; }
     .ep-nav-btn {
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
@@ -376,1084 +379,1090 @@
     .ep-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .unlock-btn {
-      position: absolute; top: 16px; right: 16px; z-index: 40;
+      position: absolute; top: 18px; right: 18px; z-index: 40;
       background: rgba(0,0,0,0.75); color: var(--gold); border: 1.5px solid var(--gold);
       padding: 8px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; display: none;
     }
   </style>
 </head>
 <body>
-<header>
-  <div class="header-right">
-    <button class="user-chip" onclick="openAuthModal()">
-      <span>👤</span>
-      <span id="headerUserName">تسجيل الدخول</span>
+  <header>
+    <div class="header-right">
+      <button class="user-chip" onclick="openAuthModal()">
+        <span>👤</span>
+        <span id="headerUsername">تسجيل الدخول</span>
+      </button>
+      <span class="vip-pill">VIP</span>
+    </div>
+    <div style="font-weight:bold; color:var(--red); font-size:1.15rem;">▶ سينما الترفيه</div>
+  </header>
+
+  <div class="home-search-wrap">
+    <span class="search-ico-inside">🔍</span>
+    <input type="text" class="home-search-input" id="homeSearchInput" placeholder="ابحث عن كرتون، أنمي، مسلسل، أو فيلم..." oninput="handleHomeSearch(this.value)" />
+  </div>
+
+  <main id="homeMainContent">
+    <div class="hero-carousel" id="heroCarousel"></div>
+
+    <section class="cat-section" id="sec-anime">
+      <div class="cat-header">
+        <div class="cat-title">أنمي مدبلج ومترجم</div>
+        <button class="cat-more" onclick="filterByTab('anime')">المزيد ›</button>
+      </div>
+      <div class="horizontal-row" id="row-anime"></div>
+    </section>
+
+    <section class="cat-section" id="sec-cartoon">
+      <div class="cat-header">
+        <div class="cat-title">كرتون زمان</div>
+        <button class="cat-more" onclick="filterByTab('cartoon')">المزيد ›</button>
+      </div>
+      <div class="horizontal-row" id="row-cartoon"></div>
+    </section>
+
+    <section class="cat-section" id="sec-series">
+      <div class="cat-header">
+        <div class="cat-title">مسلسلات</div>
+        <button class="cat-more" onclick="filterByTab('series')">المزيد ›</button>
+      </div>
+      <div class="horizontal-row" id="row-series"></div>
+    </section>
+
+    <section class="cat-section" id="sec-movies">
+      <div class="cat-header">
+        <div class="cat-title">أفلام</div>
+        <button class="cat-more" onclick="filterByTab('movies')">المزيد ›</button>
+      </div>
+      <div class="horizontal-row" id="row-movies"></div>
+    </section>
+  </main>
+
+  <div class="search-results-grid" id="searchResultsGrid" style="display:none;"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-tab active" onclick="filterByTab('all', this)">
+      <span class="n-ico">🏠</span><span>الرئيسية</span>
     </button>
-    <span class="vip-pill">VIP</span>
-  </div>
-  <div style="font-weight:bold; color:var(--red); font-size:1.15rem;">▶ سينما الترفيه</div>
-</header>
-
-<div class="home-search-wrap">
-  <span class="search-ico-inside">🔍</span>
-  <input type="text" class="home-search-input" id="homeSearchInput" placeholder="ابحث عن كرتون، أنمي، مسلسل، أو فيلم..." oninput="handleHomeSearch(this.value)" />
-</div>
-
-<main id="homeMainContent">
-  <div class="hero-carousel" id="heroCarousel"></div>
-
-  <section class="cat-section" id="sec-anime">
-    <div class="cat-header">
-      <div class="cat-title">أنمي مدبلج ومترجم</div>
-      <button class="cat-more" onclick="filterByTab('anime')">المزيد ›</button>
-    </div>
-    <div class="horizontal-row" id="row-anime"></div>
-  </section>
-
-  <section class="cat-section" id="sec-cartoon">
-    <div class="cat-header">
-      <div class="cat-title">كرتون زمان</div>
-      <button class="cat-more" onclick="filterByTab('cartoon')">المزيد ›</button>
-    </div>
-    <div class="horizontal-row" id="row-cartoon"></div>
-  </section>
-
-  <section class="cat-section" id="sec-series">
-    <div class="cat-header">
-      <div class="cat-title">مسلسلات</div>
-      <button class="cat-more" onclick="filterByTab('series')">المزيد ›</button>
-    </div>
-    <div class="horizontal-row" id="row-series"></div>
-  </section>
-
-  <section class="cat-section" id="sec-movies">
-    <div class="cat-header">
-      <div class="cat-title">أفلام</div>
-      <button class="cat-more" onclick="filterByTab('movies')">المزيد ›</button>
-    </div>
-    <div class="horizontal-row" id="row-movies"></div>
-  </section>
-</main>
-
-<div class="search-results-grid" id="searchResultsGrid" style="display:none;"></div>
-
-<nav class="bottom-nav">
-  <button class="nav-tab active" onclick="filterByTab('all', this)">
-    <span class="n-ico">🏠</span><span>الرئيسية</span>
-  </button>
-  <button class="nav-tab" onclick="filterByTab('anime', this)">
-    <span class="n-ico">⚔️</span><span>أنمي</span>
-  </button>
-  <button class="nav-tab" onclick="filterByTab('cartoon', this)">
-    <span class="n-ico">🎨</span><span>كرتون</span>
-  </button>
-  <button class="nav-tab" onclick="filterByTab('series', this)">
-    <span class="n-ico">📺</span><span>مسلسلات</span>
-  </button>
-  <button class="nav-tab" onclick="filterByTab('movies', this)">
-    <span class="n-ico">🎬</span><span>أفلام</span>
-  </button>
-</nav>
-<div class="auth-modal" id="authModal" onclick="closeAuthModal()">
-  <div class="auth-box" onclick="event.stopPropagation()">
-    <button class="auth-close" onclick="closeAuthModal()">✕</button>
-
-    <div id="authFormView">
-      <div class="auth-title" id="authFormTitle">إنشاء حساب جديد</div>
-      <div class="auth-sub">احفظ مفضلتك وآخر الحلقات التي شاهدتها</div>
-      <input type="text" class="auth-input" id="authNameInput" placeholder="الاسم الكامل" />
-      <input type="email" class="auth-input" id="authEmailInput" placeholder="البريد الإلكتروني" />
-      <input type="password" class="auth-input" id="authPassInput" placeholder="كلمة المرور" />
-      <button class="auth-submit" onclick="submitAuthForm()">إنشاء الحساب والدخول</button>
-      <div class="auth-switch">
-        <span id="authSwitchText">لديك حساب بالفعل؟</span>
-        <button onclick="toggleAuthMode()" id="authSwitchBtn">تسجيل الدخول</button>
-      </div>
-    </div>
-
-    <div id="profileView" style="display:none;">
-      <div class="auth-title" id="profName">مرحباً</div>
-      <div class="auth-sub" id="profEmail"></div>
-      <div class="profile-stats">
-        <div class="p-stat-card">
-          <div class="p-stat-num" id="profFavCount">0</div>
-          <div class="p-stat-lbl">في المفضلة</div>
-        </div>
-        <div class="p-stat-card">
-          <div class="p-stat-num" id="profWatchedCount">0</div>
-          <div class="p-stat-lbl">حلقة تمت مشاهدتها</div>
-        </div>
-      </div>
-      <button class="auth-submit" style="background:var(--red); color:#fff;" onclick="logoutUser()">تسجيل الخروج</button>
-    </div>
-  </div>
-</div>
-
-<div class="view-screen" id="detailsScreen">
-  <div class="details-container">
-    <div class="banner-wrap" id="detBanner">
-      <div class="banner-gradient"></div>
-      <div class="banner-top-bar">
-        <button class="circle-nav-btn" onclick="closeDetails()">➔</button>
-        <button class="circle-nav-btn" onclick="openEpisodesScreen()">▶</button>
-      </div>
-    </div>
-    <div class="show-hero-info">
-      <div class="mini-poster" id="detPoster"></div>
-      <div class="hero-text">
-        <div class="hero-title" id="detTitle">عنوان العمل</div>
-        <div class="hero-meta" id="detStatus">مكتمل • 2025</div>
-        <div class="hero-sub" id="detEpCount">مسلسل • 104 حلقة</div>
-      </div>
-    </div>
-
-    <div class="action-row-main">
-      <div class="rating-box">
-        <span style="color:var(--gold);">★</span>
-        <span id="detRating">9.1</span>
-      </div>
-      <button class="watch-primary-btn" onclick="openEpisodesScreen()">
-        <span>▶</span>
-        <span>المشاهدة والتحميل</span>
-      </button>
-    </div>
-
-    <div class="quick-tabs-card">
-      <button class="q-tab" id="favTabBtn" onclick="toggleFavorite()">
-        <span class="ico">🤍</span>
-        <span>المفضلة</span>
-      </button>
-      <button class="q-tab" onclick="openEpisodesScreen()">
-        <span class="ico">📑</span>
-        <span>قائمة الحلقات</span>
-      </button>
-      <button class="q-tab" onclick="continueLastWatched()">
-        <span class="ico">🕒</span>
-        <span>أكمل المشاهدة</span>
-      </button>
-    </div>
-
-    <div class="imdb-card">
-      <div class="imdb-logo">IMDb</div>
-      <div class="imdb-stats">
-        <div>
-          <div class="imdb-val" id="detImdbScore">★ 8.8</div>
-          <div class="imdb-lbl" id="detImdbVotes">(145,000)</div>
-        </div>
-        <div>
-          <div class="imdb-val" id="detRank">#120</div>
-          <div class="imdb-lbl">الترتيب العالمي</div>
-        </div>
-        <div>
-          <div class="imdb-val">مدبلج</div>
-          <div class="imdb-lbl">العربية</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="tags-card">
-      <div class="tags-header" id="detSeasonLabel">الموسم الأول</div>
-      <div class="tags-list" id="detGenres"></div>
-    </div>
-  </div>
-</div>
-
-<div class="view-screen" id="episodesScreen">
-  <div class="ep-top-bar">
-    <div class="ep-bar-right">
-      <button class="bar-icon-btn" onclick="closeEpisodesScreen()">➔</button>
-      <span class="ep-bar-title" id="epScreenTitle">عنوان العمل</span>
-    </div>
-    <div class="ep-bar-actions">
-      <button class="bar-icon-btn" title="بحث" onclick="toggleEpSearch()">🔍</button>
-      <button class="bar-icon-btn" title="ترتيب الحلقات" onclick="toggleEpSort()">⇵</button>
-    </div>
-  </div>
-
-  <div class="ep-search-box" id="epSearchBox">
-    <input type="text" class="ep-search-input" id="epSearchInput" placeholder="اكتب رقم الحلقة (مثلاً: 15)..." oninput="renderEpisodesList()" />
-  </div>
-
-  <div class="episodes-rows-list" id="episodesRowsList"></div>
-
-  <button class="last-watched-fab" id="lastWatchedFab" onclick="continueLastWatched()">
-    <span>🕒</span>
-    <span>آخر حلقة شاهدتها</span>
-  </button>
-</div>
-
-<div class="cinema-player fit-contain" id="cinemaBox" onclick="handleBoxClick(event)">
-  <video id="videoEl" playsinline preload="auto"></video>
-
-  <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
-
-  <div class="aspect-menu" id="aspectMenu" onclick="event.stopPropagation()">
-    <div class="aspect-menu-title">Aspect Ratio</div>
-    <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
-      <span class="opt-left">⛶ Fit Screen</span><span class="check"></span>
+    <button class="nav-tab" onclick="filterByTab('anime', this)">
+      <span class="n-ico">⚔️</span><span>أنمي</span>
     </button>
-    <button class="aspect-option" id="opt-fit-fill" onclick="setAspect('fit-fill')">
-      <span class="opt-left">⤢ Stretch</span><span class="check"></span>
+    <button class="nav-tab" onclick="filterByTab('cartoon', this)">
+      <span class="n-ico">🎨</span><span>كرتون</span>
     </button>
-    <button class="aspect-option selected" id="opt-fit-contain" onclick="setAspect('fit-contain')">
-      <span class="opt-left">▣ Center / Normal</span><span class="check">✓</span>
+    <button class="nav-tab" onclick="filterByTab('series', this)">
+      <span class="n-ico">📺</span><span>مسلسلات</span>
     </button>
-  </div>
+    <button class="nav-tab" onclick="filterByTab('movies', this)">
+      <span class="n-ico">🎬</span><span>أفلام</span>
+    </button>
+  </nav>
 
-  <div class="controls-overlay" id="controlsOverlay">
-    <div class="player-top">
-      <div class="top-left">
-        <button class="back-arrow" onclick="exitCinemaPlayer(event)">←</button>
-        <div>
-          <div class="top-title" id="playerShowTitle">اسم العمل</div>
-          <div class="top-sub" id="playerEpSub">S1 · #1</div>
+  <div class="auth-modal" id="authModal" onclick="closeAuthModal()">
+    <div class="auth-box" onclick="event.stopPropagation()">
+      <button class="auth-close" onclick="closeAuthModal()">✕</button>
+
+      <div id="authFormView">
+        <div class="auth-title" id="authFormTitle">إنشاء حساب جديد</div>
+        <div class="auth-sub">احفظ مفضلتك وآخر الحلقات التي شاهدتها</div>
+        <input type="text" class="auth-input" id="authNameInput" placeholder="الاسم الكامل" />
+        <input type="email" class="auth-input" id="authEmailInput" placeholder="البريد الإلكتروني" />
+        <input type="password" class="auth-input" id="authPassInput" placeholder="كلمة المرور" />
+        <button class="auth-submit" onclick="submitAuthForm()">إنشاء الحساب والدخول</button>
+        <div class="auth-switch">
+          <span id="authSwitchText">لديك حساب بالفعل؟</span>
+          <button onclick="toggleAuthMode()" id="authSwitchBtn">تسجيل الدخول</button>
         </div>
       </div>
-      <div class="top-actions">
-        <button class="top-icon-btn" title="Aspect Ratio" onclick="toggleAspectMenu(event)">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 9h2v2M9 15H7v-2"/></svg>
-        </button>
-        <button class="top-icon-btn" title="خروج" onclick="exitCinemaPlayer(event)">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="10" width="7" height="6" fill="currentColor"/></svg>
-        </button>
-        <button class="top-icon-btn" title="Lock" onclick="toggleLock(event)">
-          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        </button>
-      </div>
-    </div>
 
-    <div class="player-center">
-      <button class="skip-btn" onclick="skipTime(-30, event)">
-        <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
-        <span class="skip-num">30</span>
-      </button>
-      <button class="skip-btn" onclick="skipTime(-10, event)">
-        <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
-        <span class="skip-num">10</span>
-      </button>
-      <button class="play-main-btn" id="playPauseBtn" onclick="togglePlay(event)">❚❚</button>
-      <button class="skip-btn" onclick="skipTime(10, event)">
-        <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
-        <span class="skip-num">10</span>
-      </button>
-      <button class="skip-btn" onclick="skipTime(30, event)">
-        <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
-        <span class="skip-num">30</span>
-      </button>
-    </div>
-
-    <button id="skipIntroBtn" onclick="skipIntro(event)" style="display:none; position:absolute; bottom:85px; left:20px; z-index:45; background:rgba(0,0,0,0.82); color:var(--gold); border:1.5px solid var(--gold); padding:10px 18px; border-radius:10px; font-weight:bold; font-size:0.9rem; cursor:pointer;">
-      تخطي الشارة ⏭️
-    </button>
-
-    <div class="player-bottom-wrap" onclick="event.stopPropagation()">
-      <div class="slider-row">
-        <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" oninput="seekVideo(this.value)" />
-      </div>
-      <div class="bottom-bar-info">
-        <span class="time-label" id="currTime">00:00</span>
-        <div class="ep-nav-group">
-          <button class="ep-nav-btn" id="prevEpBtn" onclick="prevEpisode(event)">⏮ السابقة</button>
-          <button class="ep-nav-btn" id="nextEpBtn" onclick="nextEpisode(event)">التالية ⏭</button>
-        </div>
-        <span class="time-label" id="durTime" style="text-align:right;">00:00</span>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-  const ARCHIVE_BASE = "https://" + "archive." + "org";
-
-  function buildArchiveSeason(itemId, count, skipNumbers = [], prefix = "") {
-    const list = [];
-    for (let i = 1; i <= count; i++) {
-      if (skipNumbers.includes(i)) continue;
-      const num = String(i).padStart(2, "0");
-      list.push({
-        index: list.length,
-        number: i,
-        name: "الحلقة " + i,
-        url: ARCHIVE_BASE + "/download/" + itemId + "/" + prefix + num + ".mp4"
-      });
-    }
-    return list;
-  }
-
-  const LIBRARY = [
-        {
-    id: "test_hls_beyblade",
-    title: "تجربة البث السريع - بي بليد",
-    category: "anime",
-    year: "2009",
-    status: "تجريبي",
-    rating: "9.9",
-    imdbScore: "9.9",
-    imdbVotes: "1,000",
-    rank: "#1",
-    seasonLabel: "سيرفر تيليجرام السريع HLS",
-    genres: ["أكشن", "مغامرات"],
-    color: "linear-gradient(135deg, #0ea5e9, #1e1b4b)",
-    poster: "bidyad.jpg",
-    featured: true,
-    episodes: [
-      { number: 1, title: "الحلقة 1 (بث سريع)", url: "https://" + "cartoon-hls-bot.onrender.com/hls/-1005715757596/166.m3u8" }
-    ]
-  },
-
-      id: "beyblade_metal_s1",
-      title: "بي بليد المعركة الحديدية",
-      category: "anime",
-      year: "2009",
-      status: "مكتمل",
-      rating: "9.1",
-      imdbScore: "7.8",
-      imdbVotes: "14,500",
-      rank: "#45",
-      seasonLabel: "الموسم الأول - مدبلج عربي",
-      genres: ["أكشن", "مغامرات", "رياضة", "مبارزة"],
-      color: "linear-gradient(135deg, #0b3c78, #1e1b4b)",
-      poster: "bidyed.jpg",
-      introUrl: ARCHIVE_BASE + "/download/bb_metal_s1_ar/intro_v2.mp4",
-      featured: true,
-      episodes: buildArchiveSeason("bb_metal_s1_ar", 51, [], "ep")
-    },
-    {
-      id: "abtal_kora",
-      title: "أبطال الكرة",
-      category: "anime",
-      year: "2008",
-      status: "مكتمل",
-      rating: "8.8",
-      imdbScore: "7.8",
-      imdbVotes: "4,500",
-      rank: "#180",
-      seasonLabel: "الموسم الأول - مدبلج عربي",
-      genres: ["أكشن", "رياضي", "مغامرات", "قوى خارقة"],
-      color: "linear-gradient(135deg, #1d4ed8, #f59e0b)",
-      poster: "images.jpeg",
-      featured: true,
-      episodes: buildArchiveSeason("abtal_kora_s1", 52)
-    },
-    {
-      id: "dragon_booster_s1",
-      title: "دراغون بوستر",
-      category: "cartoon",
-      year: "2004",
-      status: "مكتمل",
-      rating: "8.9",
-      imdbScore: "7.3",
-      imdbVotes: "3,400",
-      rank: "#240",
-      seasonLabel: "الموسم الأول - مدبلج عربي",
-      genres: ["أكشن", "سباقات", "تنانين", "خيال علمي"],
-      color: "linear-gradient(135deg, #ea580c, #1e1b4b)",
-      poster: "dragon.jpg",
-      featured: true,
-      episodes: buildArchiveSeason("dragon_booster_s1", 26)
-    },
-    {
-      id: "almaaraka_alhasima_s1",
-      title: "المعركة الحاسمة",
-      category: "anime",
-      year: "2013",
-      status: "مكتمل",
-      rating: "8.7",
-      imdbScore: "7.1",
-      imdbVotes: "1,850",
-      rank: "#290",
-      seasonLabel: "الموسم الأول - مدبلج عربي",
-      genres: ["أكشن", "مغامرات", "مبارزة", "قوى خارقة"],
-      color: "linear-gradient(135deg, #dc2626, #111827)",
-      poster: "maaraka.jpeg",
-      featured: true,
-      episodes: buildArchiveSeason("almaaraka_alhasima_s1", 26, [9])
-    },
-    {
-      id: "avatar_s1",
-      title: "أفاتار: مسخر الهواء الأخير",
-      category: "cartoon",
-      year: "2005",
-      status: "مستمر",
-      rating: "9.5",
-      imdbScore: "9.3",
-      imdbVotes: "390,000",
-      rank: "#7",
-      seasonLabel: "الموسم الأول - مدبلج عربي",
-      genres: ["أكشن", "مغامرات", "خيال", "فنون قتالية"],
-      color: "linear-gradient(135deg, #0284c7, #f59e0b)",
-      poster: ARCHIVE_BASE + "/services/img/avatar_s1",
-      featured: true,
-      episodes: buildArchiveSeason("avatar_s1", 10)
-    },
-    {
-      id: "hazim",
-      title: "هزيم الرعد",
-      category: "anime",
-      year: "1995",
-      status: "قريباً",
-      rating: "9.4",
-      imdbScore: "8.9",
-      imdbVotes: "12,400",
-      rank: "#140",
-      seasonLabel: "الموسم الكامل",
-      genres: ["أكشن", "خيال علمي", "مغامرات", "دراما"],
-      color: "linear-gradient(135deg, #b91c1c, #241b34)",
-      poster: "",
-      featured: false,
-      episodes: []
-    },
-    {
-      id: "conan",
-      title: "المحقق كونان",
-      category: "anime",
-      year: "1996",
-      status: "قريباً",
-      rating: "9.1",
-      imdbScore: "8.5",
-      imdbVotes: "38,100",
-      rank: "#210",
-      seasonLabel: "الجزء الأول",
-      genres: ["أكشن", "غموض", "تحقيق", "كوميدي"],
-      color: "linear-gradient(135deg, #1b3668, #14223d)",
-      poster: "",
-      featured: false,
-      episodes: []
-    },
-    {
-      id: "pokemon",
-      title: "بوكيمون",
-      category: "cartoon",
-      year: "1997",
-      status: "قريباً",
-      rating: "8.7",
-      imdbScore: "7.6",
-      imdbVotes: "48,900",
-      rank: "#450",
-      seasonLabel: "الموسم الأول",
-      genres: ["أكشن", "مغامرات", "عائلي", "كوميدي"],
-      color: "linear-gradient(135deg, #ca8a04, #2d2013)",
-      poster: "",
-      featured: false,
-      episodes: []
-    },
-    {
-      id: "series_1",
-      title: "مسلسل تاريخي",
-      category: "series",
-      year: "2024",
-      status: "قريباً",
-      rating: "8.9",
-      imdbScore: "8.4",
-      imdbVotes: "22,000",
-      rank: "#310",
-      seasonLabel: "الموسم الأول",
-      genres: ["تاريخي", "دراما", "مغامرات"],
-      color: "linear-gradient(135deg, #154c3b, #112a21)",
-      poster: "",
-      featured: false,
-      episodes: []
-    },
-    {
-      id: "movie_1",
-      title: "فيلم أنيميشن كلاسيكي",
-      category: "movies",
-      year: "2001",
-      status: "قريباً",
-      rating: "9.0",
-      imdbScore: "8.6",
-      imdbVotes: "95,000",
-      rank: "#95",
-      seasonLabel: "فيلم كامل",
-      genres: ["أنيميشن", "خيال", "عائلي"],
-      color: "linear-gradient(135deg, #4c1d95, #1e1b4b)",
-      poster: "",
-      featured: false,
-      episodes: []
-    }
-  ];
-  let hls = null;
-  let currentShow = null;
-  let currentEpIndex = 0;
-  let sortDesc = false;
-  let isLocked = false;
-  let hideTimer = null;
-  let isRegisterMode = true;
-  let carouselInterval = null;
-  let isPlayingIntro = false;
-  let pendingEpisodeUrl = "";
-
-  const video = document.getElementById("videoEl");
-  const cinemaBox = document.getElementById("cinemaBox");
-  const overlay = document.getElementById("controlsOverlay");
-  const aspectMenu = document.getElementById("aspectMenu");
-
-  function getAppData() {
-    try { return JSON.parse(localStorage.getItem("cinema_vip_v2") || "{}"); }
-    catch { return {}; }
-  }
-  function saveAppData(data) {
-    try { localStorage.setItem("cinema_vip_v2", JSON.stringify(data)); } catch {}
-  }
-
-  function updateUserHeader() {
-    const data = getAppData();
-    const nameEl = document.getElementById("headerUserName");
-    if (data.user && data.user.name) {
-      nameEl.textContent = data.user.name;
-    } else {
-      nameEl.textContent = "تسجيل الدخول";
-    }
-  }
-
-  function openAuthModal() {
-    const data = getAppData();
-    const formView = document.getElementById("authFormView");
-    const profView = document.getElementById("profileView");
-    if (data.user && data.user.name) {
-      formView.style.display = "none";
-      profView.style.display = "block";
-      document.getElementById("profName").textContent = "أهلاً " + data.user.name;
-      document.getElementById("profEmail").textContent = data.user.email || "";
-      const favCount = Object.values(data.favs || {}).filter(Boolean).length;
-      let watchedTotal = 0;
-      Object.values(data.watched || {}).forEach(obj => {
-        watchedTotal += Object.values(obj).filter(Boolean).length;
-      });
-      document.getElementById("profFavCount").textContent = favCount;
-      document.getElementById("profWatchedCount").textContent = watchedTotal;
-    } else {
-      profView.style.display = "none";
-      formView.style.display = "block";
-    }
-    document.getElementById("authModal").classList.add("open");
-  }
-
-  function closeAuthModal() {
-    document.getElementById("authModal").classList.remove("open");
-  }
-
-  function toggleAuthMode() {
-    isRegisterMode = !isRegisterMode;
-    document.getElementById("authFormTitle").textContent = isRegisterMode ? "إنشاء حساب جديد" : "تسجيل الدخول";
-    document.getElementById("authNameInput").style.display = isRegisterMode ? "block" : "none";
-    document.querySelector(".auth-submit").textContent = isRegisterMode ? "إنشاء الحساب والدخول" : "دخول";
-    document.getElementById("authSwitchText").textContent = isRegisterMode ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
-    document.getElementById("authSwitchBtn").textContent = isRegisterMode ? "تسجيل الدخول" : "إنشاء حساب";
-  }
-
-  function submitAuthForm() {
-    const name = document.getElementById("authNameInput").value.trim() || "عضو VIP";
-    const email = document.getElementById("authEmailInput").value.trim();
-    const pass = document.getElementById("authPassInput").value.trim();
-    if (!email || !pass) {
-      alert("يرجى إدخال البريد الإلكتروني وكلمة المرور");
-      return;
-    }
-    const data = getAppData();
-    data.user = { name, email };
-    saveAppData(data);
-    updateUserHeader();
-    closeAuthModal();
-  }
-
-  function logoutUser() {
-    const data = getAppData();
-    delete data.user;
-    saveAppData(data);
-    updateUserHeader();
-    closeAuthModal();
-  }
-
-  function buildHomePage() {
-    const carousel = document.getElementById("heroCarousel");
-    carousel.innerHTML = "";
-    const featuredItems = LIBRARY.filter(i => i.featured);
-    featuredItems.forEach(item => {
-      const bgStyle = item.poster ? `background-image: url('${item.poster}');` : `background: ${item.color};`;
-      const slide = document.createElement("div");
-      slide.className = "hero-slide";
-      slide.style = bgStyle;
-      slide.innerHTML = `
-        <div class="hero-slide-grad">
-          <div class="hero-badges-top">
-            <span class="hero-badge" style="color:var(--gold);">★ ${item.rating}</span>
-            <span class="hero-badge">${item.year}</span>
+      <div id="profileView" style="display:none;">
+        <div class="auth-title" id="profName">مرحباً</div>
+        <div class="auth-sub" id="profEmail"></div>
+        <div class="profile-stats">
+          <div class="p-stat-card">
+            <div class="p-stat-num" id="profFavCount">0</div>
+            <div class="p-stat-lbl">في المفضلة</div>
           </div>
-          <div class="hero-slide-info">
-            <div class="hero-slide-sub">${item.seasonLabel}</div>
-            <div class="hero-slide-title">${item.title}</div>
+          <div class="p-stat-card">
+            <div class="p-stat-num" id="profWatchedCount">0</div>
+            <div class="p-stat-lbl">حلقات تمت مشاهدتها</div>
           </div>
         </div>
-      `;
-      slide.onclick = () => openDetails(item);
-      carousel.appendChild(slide);
-    });
+        <button class="auth-submit" style="background:var(--red); color:#fff;" onclick="logoutUser()">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
 
-    clearInterval(carouselInterval);
-    let slideIdx = 0;
-    carouselInterval = setInterval(() => {
-      if (featuredItems.length <= 1) return;
-      slideIdx = (slideIdx + 1) % featuredItems.length;
-      const target = carousel.children[slideIdx];
-      if (target) {
-        carousel.scrollTo({ left: target.offsetLeft - 40, behavior: "smooth" });
-      }
-    }, 4500);
-
-    ["anime", "cartoon", "series", "movies"].forEach(cat => {
-      const row = document.getElementById("row-" + cat);
-      row.innerHTML = "";
-      LIBRARY.filter(i => i.category === cat).forEach(item => {
-        row.appendChild(createPosterCard(item));
-      });
-    });
-  }
-
-  function createPosterCard(item) {
-    const bgStyle = item.poster ? `background-image: url('${item.poster}');` : `background: ${item.color};`;
-    const pill = item.episodes.length > 0
-      ? `<span class="ep-pill-overlay">${item.episodes.length} حلقة</span>`
-      : `<span class="soon-pill-overlay">قريباً</span>`;
-
-    const card = document.createElement("div");
-    card.className = "poster-card";
-    card.innerHTML = `
-      <div class="poster-thumb" style="${bgStyle}">${pill}</div>
-      <div class="poster-name">${item.title}</div>
-    `;
-    card.onclick = () => openDetails(item);
-    return card;
-  }
-
-  function handleHomeSearch(query) {
-    const q = query.trim().toLowerCase();
-    const mainEl = document.getElementById("homeMainContent");
-    const resGrid = document.getElementById("searchResultsGrid");
-
-    if (!q) {
-      resGrid.style.display = "none";
-      mainEl.style.display = "block";
-      return;
-    }
-
-    mainEl.style.display = "none";
-    resGrid.style.display = "grid";
-    resGrid.innerHTML = "";
-
-    LIBRARY.filter(i => i.title.toLowerCase().includes(q)).forEach(item => {
-      resGrid.appendChild(createPosterCard(item));
-    });
-  }
-
-  function filterByTab(cat, btn) {
-    document.getElementById("homeSearchInput").value = "";
-    document.getElementById("searchResultsGrid").style.display = "none";
-    document.getElementById("homeMainContent").style.display = "block";
-
-    if (btn) {
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    const sections = ["anime", "cartoon", "series", "movies"];
-    if (cat === "all") {
-      document.getElementById("heroCarousel").style.display = "flex";
-      sections.forEach(s => document.getElementById("sec-" + s).style.display = "block");
-    } else {
-      document.getElementById("heroCarousel").style.display = "none";
-      sections.forEach(s => {
-        document.getElementById("sec-" + s).style.display = (s === cat) ? "block" : "none";
-      });
-    }
-  }
-
-  function openDetails(item) {
-    currentShow = item;
-    const bgStyle = item.poster ? `url('${item.poster}')` : item.color;
-    document.getElementById("detBanner").style.backgroundImage = bgStyle;
-    document.getElementById("detPoster").style.backgroundImage = bgStyle;
-    document.getElementById("detTitle").textContent = item.title;
-    document.getElementById("detStatus").textContent = item.status + " • " + item.year;
-    document.getElementById("detEpCount").textContent = "مسلسل • " + item.episodes.length + " حلقة";
-    document.getElementById("detRating").textContent = item.rating;
-    document.getElementById("detImdbScore").textContent = "★ " + item.imdbScore;
-    document.getElementById("detImdbVotes").textContent = "(" + item.imdbVotes + ")";
-    document.getElementById("detRank").textContent = item.rank;
-    document.getElementById("detSeasonLabel").textContent = item.seasonLabel;
-
-    const genresBox = document.getElementById("detGenres");
-    genresBox.innerHTML = "";
-    item.genres.forEach(g => {
-      const span = document.createElement("span");
-      span.className = "tag-pill";
-      span.textContent = g;
-      genresBox.appendChild(span);
-    });
-
-    updateFavButton();
-    document.getElementById("detailsScreen").classList.add("open");
-  }
-
-  function closeDetails() {
-    document.getElementById("detailsScreen").classList.remove("open");
-  }
-
-  function toggleFavorite() {
-    if (!currentShow) return;
-    const data = getAppData();
-    data.favs = data.favs || {};
-    data.favs[currentShow.id] = !data.favs[currentShow.id];
-    saveAppData(data);
-    updateFavButton();
-  }
-
-  function updateFavButton() {
-    const data = getAppData();
-    const isFav = data.favs && currentShow && data.favs[currentShow.id];
-    const btn = document.getElementById("favTabBtn");
-    btn.querySelector(".ico").textContent = isFav ? "❤️" : "🤍";
-    btn.classList.toggle("active-fav", !!isFav);
-  }
-
-  function openEpisodesScreen() {
-    if (!currentShow || currentShow.episodes.length === 0) return;
-    document.getElementById("epScreenTitle").textContent = currentShow.title;
-    document.getElementById("epSearchInput").value = "";
-    document.getElementById("epSearchBox").classList.remove("open");
-    renderEpisodesList();
-    updateLastWatchedFab();
-    document.getElementById("episodesScreen").classList.add("open");
-  }
-
-  function closeEpisodesScreen() {
-    document.getElementById("episodesScreen").classList.remove("open");
-  }
-
-  function toggleEpSearch() {
-    const box = document.getElementById("epSearchBox");
-    box.classList.toggle("open");
-    if (box.classList.contains("open")) document.getElementById("epSearchInput").focus();
-  }
-
-  function toggleEpSort() {
-    sortDesc = !sortDesc;
-    renderEpisodesList();
-  }
-
-  function renderEpisodesList() {
-    const listBox = document.getElementById("episodesRowsList");
-    listBox.innerHTML = "";
-    const query = document.getElementById("epSearchInput").value.trim();
-    const data = getAppData();
-    const watchedMap = (data.watched && data.watched[currentShow.id]) || {};
-    const thumbBg = currentShow.poster ? `url('${currentShow.poster}')` : currentShow.color;
-
-    let eps = [...currentShow.episodes];
-    if (sortDesc) eps.reverse();
-    if (query) {
-      eps = eps.filter(e => String(e.number).includes(query) || e.name.includes(query));
-    }
-
-    eps.forEach(ep => {
-      const isDone = !!watchedMap[ep.index];
-      const row = document.createElement("div");
-      row.className = "ep-row-card";
-      row.innerHTML = `
-        <div class="ep-row-right">
-          <div class="ep-thumb" style="background-image:${thumbBg}"></div>
-          <div class="ep-row-name">${ep.name}</div>
+  <div class="view-screen" id="detailsScreen">
+    <div class="details-container">
+      <div class="banner-wrap" id="detBanner">
+        <div class="banner-gradient"></div>
+        <div class="banner-top-bar">
+          <button class="circle-nav-btn" onclick="closeDetails()">→</button>
+          <button class="circle-nav-btn" onclick="openEpisodesScreen()">⋮</button>
         </div>
-        <div class="ep-row-left">
-          <button class="watched-check ${isDone ? 'done' : ''}" title="تمت المشاهدة">✓</button>
+      </div>
+
+      <div class="show-hero-info">
+        <div class="mini-poster" id="detPoster"></div>
+        <div class="hero-text">
+          <div class="hero-title" id="detTitle">عنوان العمل</div>
+          <div class="hero-meta" id="detStatus">2025 • مكتمل</div>
+          <div class="hero-sub" id="detEpCount">حلقة 104 • مسلسل</div>
         </div>
-      `;
-      row.onclick = () => startCinemaEpisode(ep.index);
-      const checkBtn = row.querySelector(".watched-check");
-      checkBtn.onclick = (e) => {
-        e.stopPropagation();
-        toggleWatchedState(ep.index);
-      };
-      listBox.appendChild(row);
-    });
-  }
+      </div>
 
-  function toggleWatchedState(epIndex) {
-    const data = getAppData();
-    data.watched = data.watched || {};
-    data.watched[currentShow.id] = data.watched[currentShow.id] || {};
-    data.watched[currentShow.id][epIndex] = !data.watched[currentShow.id][epIndex];
-    saveAppData(data);
-    renderEpisodesList();
-  }
+      <div class="action-row-main">
+        <div class="rating-box">
+          <span style="color:var(--gold);">★</span>
+          <span id="detRating">9.1</span>
+        </div>
+        <button class="watch-primary-btn" onclick="openEpisodesScreen()">
+          <span>▶</span>
+          <span>المشاهدة والتحميل</span>
+        </button>
+      </div>
 
-  function markEpisodeWatched(epIndex) {
-    const data = getAppData();
-    data.watched = data.watched || {};
-    data.watched[currentShow.id] = data.watched[currentShow.id] || {};
-    data.watched[currentShow.id][epIndex] = true;
-    data.last = data.last || {};
-    data.last[currentShow.id] = epIndex;
-    saveAppData(data);
-    updateLastWatchedFab();
-  }
+      <div class="quick-tabs-card">
+        <button class="q-tab" id="favTabBtn" onclick="toggleFavorite()">
+          <span class="ico">♡</span>
+          <span>المفضلة</span>
+        </button>
+        <button class="q-tab" onclick="openEpisodesScreen()">
+          <span class="ico">☰</span>
+          <span>الحلقات</span>
+        </button>
+        <button class="q-tab" onclick="continueLastWatched()">
+          <span class="ico">↺</span>
+          <span>أكمل المشاهدة</span>
+        </button>
+      </div>
 
-  function updateLastWatchedFab() {
-    const data = getAppData();
-    const fab = document.getElementById("lastWatchedFab");
-    if (currentShow && data.last && typeof data.last[currentShow.id] === "number") {
-      const epNum = currentShow.episodes[data.last[currentShow.id]]?.number || (data.last[currentShow.id] + 1);
-      fab.querySelector("span:last-child").textContent = "أكمل من الحلقة " + epNum;
-      fab.classList.add("visible");
-    } else {
-      fab.classList.remove("visible");
-    }
-  }
+      <div class="imdb-card">
+        <div class="imdb-logo">IMDb</div>
+        <div class="imdb-stats">
+          <div>
+            <div class="imdb-val" id="detImdbScore">★ 8.8</div>
+            <div class="imdb-lbl" id="detImdbVotes">(145,000)</div>
+          </div>
+          <div>
+            <div class="imdb-val" id="detRank">#120</div>
+            <div class="imdb-lbl">الترتيب العالمي</div>
+          </div>
+          <div>
+            <div class="imdb-val">مدبلج</div>
+            <div class="imdb-lbl">عربي</div>
+          </div>
+        </div>
+      </div>
 
-  function continueLastWatched() {
-    if (!currentShow || currentShow.episodes.length === 0) return;
-    const data = getAppData();
-    const idx = (data.last && typeof data.last[currentShow.id] === "number") ? data.last[currentShow.id] : 0;
-    startCinemaEpisode(idx);
-  }
+      <div class="tags-card">
+        <div class="tags-header" id="detSeasonsLabel">الموسم الأول</div>
+        <div class="tags-list" id="detGenres"></div>
+      </div>
+    </div>
+  </div>
 
-  function playStreamUrl(streamUrl) {
-    if (hls) { hls.destroy(); hls = null; }
+  <div class="view-screen" id="episodesScreen">
+    <div class="ep-top-bar">
+      <div class="ep-bar-right">
+        <button class="bar-icon-btn" onclick="closeEpisodesScreen()">→</button>
+        <span class="ep-bar-title" id="epScreenTitle">عنوان العمل</span>
+      </div>
+      <div class="ep-bar-actions">
+        <button class="bar-icon-btn" title="بحث" onclick="toggleEpSearch()">🔍</button>
+        <button class="bar-icon-btn" title="عكس الترتيب" onclick="toggleEpSort()">⇅</button>
+      </div>
+    </div>
 
-    if (streamUrl.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
-      hls = new Hls();
-      hls.loadSource(streamUrl);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {
-          video.muted = true;
-          video.play().then(() => { video.muted = false; }).catch(() => {});
-        });
-      });
-    } else {
-      video.src = streamUrl;
-      video.muted = false;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          document.getElementById("playPauseBtn").textContent = "❚❚";
-        }).catch(() => {
-          video.muted = true;
-          video.play().then(() => {
-            setTimeout(() => { video.muted = false; }, 300);
-            document.getElementById("playPauseBtn").textContent = "❚❚";
-          }).catch(() => {
-            document.getElementById("playPauseBtn").textContent = "▶";
-          });
+    <div class="ep-search-box" id="epSearchBox">
+      <input type="text" class="ep-search-input" id="epSearchInput" placeholder="اكتب رقم الحلقة (مثلاً: 15)..." oninput="renderEpisodesList()" />
+    </div>
+
+    <div class="episodes-rows-list" id="episodesRowsList"></div>
+
+    <button class="last-watched-fab" id="lastWatchedFab" onclick="continueLastWatched()">
+      <span>▶</span>
+      <span>آخر مشاهدة</span>
+    </button>
+  </div>
+
+  <div class="cinema-player fit-contain" id="cinemaBox" onclick="handleBoxClick(event)">
+    <video id="videoEl" playsinline preload="auto"></video>
+
+    <button class="unlock-btn" id="unlockBtn" onclick="toggleLock(event)">🔓 فك القفل</button>
+
+    <div class="aspect-menu" id="aspectMenu" onclick="event.stopPropagation()">
+      <div class="aspect-menu-title">Aspect Ratio</div>
+      <button class="aspect-option" id="opt-fit-cover" onclick="setAspect('fit-cover')">
+        <span class="opt-left">⤢ Fit Screen</span><span class="check"></span>
+      </button>
+      <button class="aspect-option" id="opt-fit-fill" onclick="setAspect('fit-fill')">
+        <span class="opt-left">↔ Stretch</span><span class="check"></span>
+      </button>
+      <button class="aspect-option selected" id="opt-fit-contain" onclick="setAspect('fit-contain')">
+        <span class="opt-left">▣ Center / Normal</span><span class="check">✓</span>
+      </button>
+    </div>
+
+    <div class="controls-overlay" id="controlsOverlay">
+      <div class="player-top">
+        <div class="top-left">
+          <button class="back-arrow" onclick="exitCinemaPlayer(event)">←</button>
+          <div>
+            <div class="top-title" id="playerShowTitle">عنوان العمل</div>
+            <div class="top-sub" id="playerEpSub">S1 - E1</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="top-icon-btn" title="Aspect Ratio" onclick="toggleAspectMenu(event)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 9h2v2M9 15H7v-2"/></svg>
+          </button>
+          <button class="top-icon-btn" title="إغلاق" onclick="exitCinemaPlayer(event)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="10" width="7" height="6" rx="1"/></svg>
+          </button>
+          <button class="top-icon-btn" title="Lock" onclick="toggleLock(event)">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <button class="skip-btn" onclick="skipTime(-30, event)">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
+          <span class="skip-num">30</span>
+        </button>
+        <button class="skip-btn" onclick="skipTime(-10, event)">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9l5 4"/><path d="M6 9h7a6 6 0 1 1-6 6"/></svg>
+          <span class="skip-num">10</span>
+        </button>
+        <button class="play-main-btn" id="playPauseBtn" onclick="togglePlay(event)">❚❚</button>
+        <button class="skip-btn" onclick="skipTime(10, event)">
+          <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
+          <span class="skip-num">10</span>
+        </button>
+        <button class="skip-btn" onclick="skipTime(30, event)">
+          <svg viewBox="0 0 24 24"><path d="M13 5l5 4-5 4"/><path d="M18 9h-7a6 6 0 1 0 6 6"/></svg>
+          <span class="skip-num">30</span>
+        </button>
+      </div>
+
+      <button id="skipIntroBtn" onclick="skipIntro(event)" style="display:none; position:absolute; bottom:85px; left:22px; z-index:25; background:rgba(245,180,0,0.92); color:#000; border:none; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:0.95rem; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.5);">تخطي الشارة ⏭</button>
+
+      <div class="player-bottom-wrap" onclick="event.stopPropagation()">
+        <div class="slider-row">
+          <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" oninput="seekVideo(this.value)" />
+        </div>
+        <div class="bottom-bar-info">
+          <span class="time-label" id="currTime">00:00</span>
+          <div class="ep-nav-group">
+            <button class="ep-nav-btn" id="prevEpBtn" onclick="prevEpisode(event)">‹ السابق</button>
+            <button class="ep-nav-btn" id="nextEpBtn" onclick="nextEpisode(event)">التالي ›</button>
+          </div>
+          <span class="time-label" id="durTime" style="text-align:right;">00:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ARCHIVE_BASE = "https://" + "archive." + "org";
+
+    function buildArchiveSeason(itemId, count, skipNumbers = [], prefix = "") {
+      const list = [];
+      for (let i = 1; i <= count; i++) {
+        if (skipNumbers.includes(i)) continue;
+        const num = String(i).padStart(2, "0");
+        list.push({
+          index: list.length,
+          number: i,
+          name: "الحلقة " + i,
+          url: ARCHIVE_BASE + "/download/" + itemId + "/" + prefix + num + ".mp4"
         });
       }
+      return list;
     }
-  }
 
-  function skipIntro(e) {
-    if (e) e.stopPropagation();
-    isPlayingIntro = false;
-    const skipBtn = document.getElementById("skipIntroBtn");
-    if (skipBtn) skipBtn.style.display = "none";
-    const ep = currentShow.episodes[currentEpIndex];
-    document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
-    playStreamUrl(pendingEpisodeUrl);
-    showControlsTemporarily();
-  }
+    const LIBRARY = [
+      {
+        id: "test_hls_beyblade",
+        title: "تجربة البث السريع - بي بليد",
+        category: "anime",
+        year: "2009",
+        status: "تجريبي",
+        rating: "9.9",
+        imdbScore: "9.9",
+        imdbVotes: "1,000",
+        rank: "#1",
+        seasonLabel: "سيرفر تيليجرام السريع HLS",
+        genres: ["أكشن", "مغامرات"],
+        color: "linear-gradient(135deg, #0ea5e9, #1e1b4b)",
+        poster: "bidyad.jpg",
+        featured: true,
+        episodes: [
+          {
+            index: 0,
+            number: 1,
+            name: "الحلقة 1 (بث سريع)",
+            url: "https://" + "cartoon-hls-bot" + ".onrender.com" + "/hls/-1005715757596/166.m3u8"
+          }
+        ]
+      },
+      {
+        id: "beyblade_metal_s1",
+        title: "بي بليد المعركة الحديدية",
+        category: "anime",
+        year: "2009",
+        status: "مكتمل",
+        rating: "9.1",
+        imdbScore: "7.8",
+        imdbVotes: "14,500",
+        rank: "#45",
+        seasonLabel: "الموسم الأول - مدبلج عربي",
+        genres: ["أكشن", "مغامرات", "رياضة", "مبارزة"],
+        color: "linear-gradient(135deg, #0b3c78, #1e1b4b)",
+        poster: "bidyad.jpg",
+        introUrl: ARCHIVE_BASE + "/download/bb_metal_s1_ar/intro_v2.mp4",
+        featured: true,
+        episodes: buildArchiveSeason("bb_metal_s1_ar", 51, [], "ep")
+      },
+      {
+        id: "abtal_kora",
+        title: "أبطال الكرة",
+        category: "anime",
+        year: "2008",
+        status: "مكتمل",
+        rating: "8.8",
+        imdbScore: "7.8",
+        imdbVotes: "4,500",
+        rank: "#180",
+        seasonLabel: "الموسم الأول - مدبلج عربي",
+        genres: ["أكشن", "رياضي", "مغامرات", "قوى خارقة"],
+        color: "linear-gradient(135deg, #1d4ed8, #1e40af)",
+        poster: "images.jpeg",
+        featured: true,
+        episodes: buildArchiveSeason("abtal_kora_s1", 52)
+      },
+      {
+        id: "dragon_booster_s1",
+        title: "دراغون بوستر",
+        category: "cartoon",
+        year: "2004",
+        status: "مكتمل",
+        rating: "8.9",
+        imdbScore: "7.3",
+        imdbVotes: "3,400",
+        rank: "#240",
+        seasonLabel: "الموسم الأول - مدبلج عربي",
+        genres: ["أكشن", "سباقات", "تنانين", "خيال علمي"],
+        color: "linear-gradient(135deg, #ea580c, #1e1b4b)",
+        poster: "dragon.jpg",
+        featured: true,
+        episodes: buildArchiveSeason("dragon_booster_s1", 26)
+      },
+      {
+        id: "almaaraka_alhasima_s1",
+        title: "المعركة الحاسمة",
+        category: "anime",
+        year: "2013",
+        status: "مكتمل",
+        rating: "8.7",
+        imdbScore: "7.1",
+        imdbVotes: "1,850",
+        rank: "#290",
+        seasonLabel: "الموسم الأول - مدبلج عربي",
+        genres: ["أكشن", "مغامرات", "مبارزة", "قوى خارقة"],
+        color: "linear-gradient(135deg, #dc2626, #111827)",
+        poster: "maaraka.jpeg",
+        featured: true,
+        episodes: buildArchiveSeason("almaaraka_alhasima_s1", 26, [10])
+      },
+      {
+        id: "avatar_s1",
+        title: "أفاتار: مسخر الهواء الأخير",
+        category: "cartoon",
+        year: "2005",
+        status: "مستمر",
+        rating: "9.5",
+        imdbScore: "9.3",
+        imdbVotes: "390,000",
+        rank: "#7",
+        seasonLabel: "الموسم الأول - مدبلج عربي",
+        genres: ["أكشن", "مغامرات", "خيال", "فنون قتالية"],
+        color: "linear-gradient(135deg, #0284c7, #1e3a8a)",
+        poster: ARCHIVE_BASE + "/services/img/avatar_s1",
+        featured: true,
+        episodes: buildArchiveSeason("avatar_s1", 10)
+      },
+      {
+        id: "hazim",
+        title: "هزيم الرعد",
+        category: "anime",
+        year: "1995",
+        status: "قريباً",
+        rating: "9.4",
+        imdbScore: "8.9",
+        imdbVotes: "12,400",
+        rank: "#140",
+        seasonLabel: "الموسم الكامل",
+        genres: ["أكشن", "خيال علمي", "مغامرات", "دراما"],
+        color: "linear-gradient(135deg, #b91c1c, #241834)",
+        poster: "",
+        featured: false,
+        episodes: []
+      },
+      {
+        id: "conan",
+        title: "المحقق كونان",
+        category: "anime",
+        year: "1996",
+        status: "قريباً",
+        rating: "9.1",
+        imdbScore: "8.5",
+        imdbVotes: "38,100",
+        rank: "#210",
+        seasonLabel: "الجزء الأول",
+        genres: ["أكشن", "غموض", "تحقيق", "كوميدي"],
+        color: "linear-gradient(135deg, #1d3660, #14223d)",
+        poster: "",
+        featured: false,
+        episodes: []
+      },
+      {
+        id: "pokemon",
+        title: "بوكيمون",
+        category: "cartoon",
+        year: "1997",
+        status: "قريباً",
+        rating: "8.7",
+        imdbScore: "7.8",
+        imdbVotes: "48,900",
+        rank: "#450",
+        seasonLabel: "الموسم الأول",
+        genres: ["أكشن", "مغامرات", "عائلي", "كوميدي"],
+        color: "linear-gradient(135deg, #ca8a04, #262912)",
+        poster: "",
+        featured: false,
+        episodes: []
+      },
+      {
+        id: "series_1",
+        title: "مسلسل ترفيهي",
+        category: "series",
+        year: "2026",
+        status: "قريباً",
+        rating: "8.9",
+        imdbScore: "8.4",
+        imdbVotes: "22,500",
+        rank: "#310",
+        seasonLabel: "الموسم الأول",
+        genres: ["دراما", "تشويق", "تاريخي"],
+        color: "linear-gradient(135deg, #154c3b, #112a21)",
+        poster: "",
+        featured: false,
+        episodes: []
+      },
+      {
+        id: "movie_1",
+        title: "فيلم المغامرة الكلاسيكي",
+        category: "movies",
+        year: "2001",
+        status: "قريباً",
+        rating: "9.0",
+        imdbScore: "8.6",
+        imdbVotes: "95,000",
+        rank: "#85",
+        seasonLabel: "فيلم كامل",
+        genres: ["أنيميشن", "خيال", "عائلي"],
+        color: "linear-gradient(135deg, #4c1d95, #1e1b4b)",
+        poster: "",
+        featured: false,
+        episodes: []
+      }
+    ];
+    let hls = null;
+    let currentShow = null;
+    let currentEpIndex = 0;
+    let sortDesc = false;
+    let isLocked = false;
+    let hideTimer = null;
+    let isRegisterMode = true;
+    let carouselInterval = null;
+    let isPlayingIntro = false;
+    let pendingEpisodeUrl = "";
 
-  function startCinemaEpisode(index) {
-    if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
-    currentEpIndex = index;
-    const ep = currentShow.episodes[index];
-    if (ep && ep.url) ep.url = ep.url.replace("https://archive.org", "https://cinema.khammassikhalil95.workers.dev");
-    markEpisodeWatched(index);
+    const video = document.getElementById("videoEl");
+    const cinemaBox = document.getElementById("cinemaBox");
+    const overlay = document.getElementById("controlsOverlay");
+    const aspectMenu = document.getElementById("aspectMenu");
 
-    document.getElementById("playerShowTitle").textContent = currentShow.title;
-    document.getElementById("prevEpBtn").disabled = (index === 0);
-    document.getElementById("nextEpBtn").disabled = (index + 1 >= currentShow.episodes.length);
+    function getAppData() {
+      try { return JSON.parse(localStorage.getItem("cinema_vip_v2")) || {}; }
+      catch { return {}; }
+    }
 
-    cinemaBox.classList.add("open");
-    if (cinemaBox.requestFullscreen) {
-      cinemaBox.requestFullscreen().then(() => {
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock("landscape").catch(() => {});
+    function saveAppData(data) {
+      try { localStorage.setItem("cinema_vip_v2", JSON.stringify(data)); } catch {}
+    }
+
+    function updateUserHeader() {
+      const data = getAppData();
+      const nameEl = document.getElementById("headerUsername");
+      if (data.user && data.user.name) {
+        nameEl.textContent = data.user.name;
+      } else {
+        nameEl.textContent = "تسجيل الدخول";
+      }
+    }
+
+    function openAuthModal() {
+      const data = getAppData();
+      const formView = document.getElementById("authFormView");
+      const profView = document.getElementById("profileView");
+      if (data.user && data.user.name) {
+        formView.style.display = "none";
+        profView.style.display = "block";
+        document.getElementById("profName").textContent = "أهلاً، " + data.user.name;
+        document.getElementById("profEmail").textContent = data.user.email || "";
+        const favCount = Object.values(data.favs || {}).filter(Boolean).length;
+        let watchedTotal = 0;
+        Object.values(data.watched || {}).forEach(obj => {
+          watchedTotal += Object.values(obj).filter(Boolean).length;
+        });
+        document.getElementById("profFavCount").textContent = favCount;
+        document.getElementById("profWatchedCount").textContent = watchedTotal;
+      } else {
+        profView.style.display = "none";
+        formView.style.display = "block";
+      }
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authFormTitle").textContent = isRegisterMode ? "إنشاء حساب جديد" : "تسجيل الدخول";
+      document.getElementById("authNameInput").style.display = isRegisterMode ? "block" : "none";
+      document.querySelector(".auth-submit").textContent = isRegisterMode ? "إنشاء الحساب والدخول" : "دخول";
+      document.getElementById("authSwitchText").textContent = isRegisterMode ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
+      document.getElementById("authSwitchBtn").textContent = isRegisterMode ? "تسجيل الدخول" : "إنشاء حساب";
+    }
+
+    function submitAuthForm() {
+      const name = document.getElementById("authNameInput").value.trim() || "عضو VIP";
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPassInput").value.trim();
+      if (!email || !pass) {
+        alert("يرجى إدخال البريد الإلكتروني وكلمة المرور");
+        return;
+      }
+      const data = getAppData();
+      data.user = { name, email };
+      saveAppData(data);
+      updateUserHeader();
+      closeAuthModal();
+    }
+
+    function logoutUser() {
+      const data = getAppData();
+      delete data.user;
+      saveAppData(data);
+      updateUserHeader();
+      closeAuthModal();
+    }
+
+    function buildHomePage() {
+      const carousel = document.getElementById("heroCarousel");
+      carousel.innerHTML = "";
+      const featuredItems = LIBRARY.filter(i => i.featured);
+      featuredItems.forEach(item => {
+        const bgStyle = item.poster ? `background-image: url('${item.poster}');` : `background: ${item.color};`;
+        const slide = document.createElement("div");
+        slide.className = "hero-slide";
+        slide.style = bgStyle;
+        slide.innerHTML = `
+          <div class="hero-slide-grad">
+            <div class="hero-badges-top">
+              <span class="hero-badge" style="color:var(--gold);">★ ${item.rating}</span>
+              <span class="hero-badge">${item.year}</span>
+            </div>
+            <div class="hero-slide-info">
+              <div class="hero-slide-sub">${item.seasonLabel}</div>
+              <div class="hero-slide-title">${item.title}</div>
+            </div>
+          </div>
+        `;
+        slide.onclick = () => openDetails(item);
+        carousel.appendChild(slide);
+      });
+
+      clearInterval(carouselInterval);
+      let slideIdx = 0;
+      carouselInterval = setInterval(() => {
+        if (featuredItems.length < 2) return;
+        slideIdx = (slideIdx + 1) % featuredItems.length;
+        const target = carousel.children[slideIdx];
+        if (target) {
+          carousel.scrollTo({ left: target.offsetLeft - 40, behavior: "smooth" });
         }
-      }).catch(() => {});
+      }, 4500);
+
+      ["anime", "cartoon", "series", "movies"].forEach(cat => {
+        const row = document.getElementById("row-" + cat);
+        row.innerHTML = "";
+        LIBRARY.filter(i => i.category === cat).forEach(item => {
+          row.appendChild(createPosterCard(item));
+        });
+      });
     }
 
-    pendingEpisodeUrl = ep.url;
-    const skipBtn = document.getElementById("skipIntroBtn");
+    function createPosterCard(item) {
+      const bgStyle = item.poster ? `background-image: url('${item.poster}');` : `background: ${item.color};`;
+      const pill = item.episodes.length > 0
+        ? `<span class="ep-pill-overlay">${item.episodes.length} حلقة</span>`
+        : `<span class="soon-pill-overlay">قريباً</span>`;
 
-    if (currentShow.introUrl) {
-      isPlayingIntro = true;
-      document.getElementById("playerEpSub").textContent = "شارة البداية · " + ep.name;
-      if (skipBtn) skipBtn.style.display = "block";
-      playStreamUrl(currentShow.introUrl);
-    } else {
-      isPlayingIntro = false;
-      if (skipBtn) skipBtn.style.display = "none";
-      document.getElementById("playerEpSub").textContent = "S1 · #" + ep.number + " (" + ep.name + ")";
-      playStreamUrl(ep.url);
+      const card = document.createElement("div");
+      card.className = "poster-card";
+      card.innerHTML = `
+        <div class="poster-thumb" style="${bgStyle}">${pill}</div>
+        <div class="poster-name">${item.title}</div>
+      `;
+      card.onclick = () => openDetails(item);
+      return card;
     }
 
-    showControlsTemporarily();
-  }
+    function handleHomeSearch(query) {
+      const q = query.trim().toLowerCase();
+      const mainEl = document.getElementById("homeMainContent");
+      const resGrid = document.getElementById("searchResultsGrid");
 
-  function exitCinemaPlayer(e) {
-    if (e) e.stopPropagation();
-    isLocked = false;
-    isPlayingIntro = false;
-    const skipBtn = document.getElementById("skipIntroBtn");
-    if (skipBtn) skipBtn.style.display = "none";
-    document.getElementById("unlockBtn").style.display = "none";
-    aspectMenu.classList.remove("open");
-    video.pause();
-    video.src = "";
-    if (hls) { hls.destroy(); hls = null; }
-    cinemaBox.classList.remove("open");
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      if (!q) {
+        resGrid.style.display = "none";
+        mainEl.style.display = "block";
+        return;
+      }
+
+      mainEl.style.display = "none";
+      resGrid.style.display = "grid";
+      resGrid.innerHTML = "";
+
+      LIBRARY.filter(i => i.title.toLowerCase().includes(q)).forEach(item => {
+        resGrid.appendChild(createPosterCard(item));
+      });
     }
-    if (document.getElementById("episodesScreen").classList.contains("open")) {
+
+    function filterByTab(cat, btn) {
+      document.getElementById("homeSearchInput").value = "";
+      document.getElementById("searchResultsGrid").style.display = "none";
+      document.getElementById("homeMainContent").style.display = "block";
+
+      if (btn) {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
+      const sections = ["anime", "cartoon", "series", "movies"];
+      if (cat === "all") {
+        document.getElementById("heroCarousel").style.display = "flex";
+        sections.forEach(s => document.getElementById("sec-" + s).style.display = "block");
+      } else {
+        document.getElementById("heroCarousel").style.display = "none";
+        sections.forEach(s => {
+          document.getElementById("sec-" + s).style.display = (s === cat) ? "block" : "none";
+        });
+      }
+    }
+
+    function openDetails(item) {
+      currentShow = item;
+      const bgStyle = item.poster ? `url('${item.poster}')` : item.color;
+      document.getElementById("detBanner").style.backgroundImage = bgStyle;
+      document.getElementById("detPoster").style.backgroundImage = bgStyle;
+      document.getElementById("detTitle").textContent = item.title;
+      document.getElementById("detStatus").textContent = item.status + " • " + item.year;
+      document.getElementById("detEpCount").textContent = "مسلسل • " + item.episodes.length + " حلقة";
+      document.getElementById("detRating").textContent = item.rating;
+      document.getElementById("detImdbScore").textContent = "★ " + item.imdbScore;
+      document.getElementById("detImdbVotes").textContent = "(" + item.imdbVotes + ")";
+      document.getElementById("detRank").textContent = item.rank;
+      document.getElementById("detSeasonsLabel").textContent = item.seasonLabel;
+
+      const genresBox = document.getElementById("detGenres");
+      genresBox.innerHTML = "";
+      item.genres.forEach(g => {
+        const span = document.createElement("span");
+        span.className = "tag-pill";
+        span.textContent = g;
+        genresBox.appendChild(span);
+      });
+
+      updateFavButton();
+      document.getElementById("detailsScreen").classList.add("open");
+    }
+
+    function closeDetails() {
+      document.getElementById("detailsScreen").classList.remove("open");
+    }
+
+    function toggleFavorite() {
+      if (!currentShow) return;
+      const data = getAppData();
+      data.favs = data.favs || {};
+      data.favs[currentShow.id] = !data.favs[currentShow.id];
+      saveAppData(data);
+      updateFavButton();
+    }
+
+    function updateFavButton() {
+      const data = getAppData();
+      const isFav = data.favs && currentShow && data.favs[currentShow.id];
+      const btn = document.getElementById("favTabBtn");
+      btn.querySelector(".ico").textContent = isFav ? "♥" : "♡";
+      btn.classList.toggle("active-fav", !!isFav);
+    }
+
+    function openEpisodesScreen() {
+      if (!currentShow || currentShow.episodes.length === 0) return;
+      document.getElementById("epScreenTitle").textContent = currentShow.title;
+      document.getElementById("epSearchInput").value = "";
+      document.getElementById("epSearchBox").classList.remove("open");
+      renderEpisodesList();
+      updateLastWatchedFab();
+      document.getElementById("episodesScreen").classList.add("open");
+    }
+
+    function closeEpisodesScreen() {
+      document.getElementById("episodesScreen").classList.remove("open");
+    }
+
+    function toggleEpSearch() {
+      const box = document.getElementById("epSearchBox");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) document.getElementById("epSearchInput").focus();
+    }
+
+    function toggleEpSort() {
+      sortDesc = !sortDesc;
       renderEpisodesList();
     }
-  }
 
-  function nextEpisode(e) {
-    if (e) e.stopPropagation();
-    if (currentShow && currentEpIndex + 1 < currentShow.episodes.length) {
-      startCinemaEpisode(currentEpIndex + 1);
+    function renderEpisodesList() {
+      const listBox = document.getElementById("episodesRowsList");
+      listBox.innerHTML = "";
+      const query = document.getElementById("epSearchInput").value.trim();
+      const data = getAppData();
+      const watchedMap = (data.watched && data.watched[currentShow.id]) || {};
+      const thumbBg = currentShow.poster ? `url('${currentShow.poster}')` : currentShow.color;
+
+      let eps = [...currentShow.episodes];
+      if (sortDesc) eps.reverse();
+      if (query) {
+        eps = eps.filter(e => String(e.number).includes(query) || e.name.includes(query));
+      }
+
+      eps.forEach(ep => {
+        const isDone = !!watchedMap[ep.index];
+        const row = document.createElement("div");
+        row.className = "ep-row-card";
+        row.innerHTML = `
+          <div class="ep-row-right">
+            <div class="ep-thumb" style="background-image:${thumbBg}"></div>
+            <div class="ep-row-name">${ep.name}</div>
+          </div>
+          <div class="ep-row-left">
+            <button class="watched-check ${isDone ? 'done' : ''}" title="تمت المشاهدة">✓</button>
+          </div>
+        `;
+        row.onclick = () => startCinemaEpisode(ep.index);
+        const checkBtn = row.querySelector(".watched-check");
+        checkBtn.onclick = (e) => {
+          e.stopPropagation();
+          toggleWatchedState(ep.index);
+        };
+        listBox.appendChild(row);
+      });
     }
-  }
 
-  function prevEpisode(e) {
-    if (e) e.stopPropagation();
-    if (currentShow && currentEpIndex - 1 >= 0) {
-      startCinemaEpisode(currentEpIndex - 1);
+    function toggleWatchedState(epIndex) {
+      const data = getAppData();
+      data.watched = data.watched || {};
+      data.watched[currentShow.id] = data.watched[currentShow.id] || {};
+      data.watched[currentShow.id][epIndex] = !data.watched[currentShow.id][epIndex];
+      saveAppData(data);
+      renderEpisodesList();
     }
-  }
 
-  function togglePlay(e) {
-    if (e) e.stopPropagation();
-    if (video.paused) {
-      video.play();
-      document.getElementById("playPauseBtn").textContent = "❚❚";
-    } else {
-      video.pause();
-      document.getElementById("playPauseBtn").textContent = "▶";
+    function markEpisodeWatched(epIndex) {
+      const data = getAppData();
+      data.watched = data.watched || {};
+      data.watched[currentShow.id] = data.watched[currentShow.id] || {};
+      data.watched[currentShow.id][epIndex] = true;
+      data.last = data.last || {};
+      data.last[currentShow.id] = epIndex;
+      saveAppData(data);
+      updateLastWatchedFab();
     }
-    showControlsTemporarily();
-  }
 
-  function skipTime(sec, e) {
-    if (e) e.stopPropagation();
-    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + sec));
-    showControlsTemporarily();
-  }
-
-  function toggleAspectMenu(e) {
-    if (e) e.stopPropagation();
-    aspectMenu.classList.toggle("open");
-    clearTimeout(hideTimer);
-  }
-
-  function setAspect(modeClass) {
-    cinemaBox.classList.remove("fit-contain", "fit-cover", "fit-fill");
-    cinemaBox.classList.add(modeClass);
-
-    document.querySelectorAll(".aspect-option").forEach(opt => {
-      opt.classList.remove("selected");
-      opt.querySelector(".check").textContent = "";
-    });
-    const activeOpt = document.getElementById("opt-" + modeClass);
-    if (activeOpt) {
-      activeOpt.classList.add("selected");
-      activeOpt.querySelector(".check").textContent = "✓";
+    function updateLastWatchedFab() {
+      const data = getAppData();
+      const fab = document.getElementById("lastWatchedFab");
+      if (currentShow && data.last && typeof data.last[currentShow.id] === "number") {
+        const epNum = currentShow.episodes[data.last[currentShow.id]]?.number || (data.last[currentShow.id] + 1);
+        fab.querySelector("span:last-child").textContent = "آخر مشاهدة • ح " + epNum;
+        fab.classList.add("visible");
+      } else {
+        fab.classList.remove("visible");
+      }
     }
-    aspectMenu.classList.remove("open");
-    showControlsTemporarily();
-  }
 
-  function toggleLock(e) {
-    if (e) e.stopPropagation();
-    isLocked = !isLocked;
-    aspectMenu.classList.remove("open");
-    if (isLocked) {
-      overlay.classList.add("hidden");
-      document.getElementById("unlockBtn").style.display = "block";
-    } else {
+    function continueLastWatched() {
+      if (!currentShow || currentShow.episodes.length === 0) return;
+      const data = getAppData();
+      const idx = (data.last && typeof data.last[currentShow.id] === "number") ? data.last[currentShow.id] : 0;
+      startCinemaEpisode(idx);
+    }
+
+    function playStreamUrl(streamUrl) {
+      if (hls) { hls.destroy(); hls = null; }
+
+      if (streamUrl.includes(".m3u8") && typeof Hls !== "undefined" && Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {
+            video.muted = true;
+            video.play().then(() => { video.muted = false; }).catch(() => {});
+          });
+        });
+      } else {
+        video.src = streamUrl;
+        video.muted = false;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            document.getElementById("playPauseBtn").textContent = "❚❚";
+          }).catch(() => {
+            video.muted = true;
+            video.play().then(() => {
+              setTimeout(() => { video.muted = false; }, 300);
+              document.getElementById("playPauseBtn").textContent = "❚❚";
+            }).catch(() => {
+              document.getElementById("playPauseBtn").textContent = "▶";
+            });
+          });
+        }
+      }
+    }
+
+    function skipIntro(e) {
+      if (e) e.stopPropagation();
+      isPlayingIntro = false;
+      const skipBtn = document.getElementById("skipIntroBtn");
+      if (skipBtn) skipBtn.style.display = "none";
+      const ep = currentShow.episodes[currentEpIndex];
+      document.getElementById("playerEpSub").textContent = "S1 - E" + ep.number + " (" + ep.name + ")";
+      playStreamUrl(pendingEpisodeUrl);
+      showControlsTemporarily();
+    }
+
+    function startCinemaEpisode(index) {
+      if (!currentShow || index < 0 || index >= currentShow.episodes.length) return;
+      currentEpIndex = index;
+      const ep = currentShow.episodes[index];
+      if (ep && ep.url) ep.url = ep.url.replace("https://" + "archive." + "org", "https://" + "cinema.khammassikhalil95.workers.dev");
+      markEpisodeWatched(index);
+
+      document.getElementById("playerShowTitle").textContent = currentShow.title;
+      document.getElementById("prevEpBtn").disabled = (index === 0);
+      document.getElementById("nextEpBtn").disabled = (index === currentShow.episodes.length - 1);
+
+      cinemaBox.classList.add("open");
+      if (cinemaBox.requestFullscreen) {
+        cinemaBox.requestFullscreen().then(() => {
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        }).catch(() => {});
+      }
+
+      pendingEpisodeUrl = ep.url;
+      const skipBtn = document.getElementById("skipIntroBtn");
+
+      if (currentShow.introUrl) {
+        isPlayingIntro = true;
+        document.getElementById("playerEpSub").textContent = "شارة البداية - " + ep.name;
+        if (skipBtn) skipBtn.style.display = "block";
+        playStreamUrl(currentShow.introUrl);
+      } else {
+        isPlayingIntro = false;
+        if (skipBtn) skipBtn.style.display = "none";
+        document.getElementById("playerEpSub").textContent = "S1 - E" + ep.number + " (" + ep.name + ")";
+        playStreamUrl(ep.url);
+      }
+
+      showControlsTemporarily();
+    }
+
+    function exitCinemaPlayer(e) {
+      if (e) e.stopPropagation();
+      isLocked = false;
+      isPlayingIntro = false;
+      const skipBtn = document.getElementById("skipIntroBtn");
+      if (skipBtn) skipBtn.style.display = "none";
       document.getElementById("unlockBtn").style.display = "none";
-      overlay.classList.remove("hidden");
-      showControlsTemporarily();
-    }
-  }
-
-  function handleBoxClick(e) {
-    if (isLocked) {
-      const uBtn = document.getElementById("unlockBtn");
-      uBtn.style.display = uBtn.style.display === "none" ? "block" : "none";
-      return;
-    }
-    if (aspectMenu.classList.contains("open")) {
       aspectMenu.classList.remove("open");
-      return;
+      video.pause();
+      video.src = "";
+      if (hls) { hls.destroy(); hls = null; }
+      cinemaBox.classList.remove("open");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      if (document.getElementById("episodesScreen").classList.contains("open")) {
+        renderEpisodesList();
+      }
     }
-    if (overlay.classList.contains("hidden")) {
-      showControlsTemporarily();
-    } else {
-      overlay.classList.add("hidden");
-    }
-  }
 
-  function showControlsTemporarily() {
-    if (isLocked) return;
-    overlay.classList.remove("hidden");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => {
-      if (!video.paused && !aspectMenu.classList.contains("open")) {
+    function nextEpisode(e) {
+      if (e) e.stopPropagation();
+      if (currentShow && currentEpIndex + 1 < currentShow.episodes.length) {
+        startCinemaEpisode(currentEpIndex + 1);
+      }
+    }
+
+    function prevEpisode(e) {
+      if (e) e.stopPropagation();
+      if (currentShow && currentEpIndex - 1 >= 0) {
+        startCinemaEpisode(currentEpIndex - 1);
+      }
+    }
+
+    function togglePlay(e) {
+      if (e) e.stopPropagation();
+      if (video.paused) {
+        video.play();
+        document.getElementById("playPauseBtn").textContent = "❚❚";
+      } else {
+        video.pause();
+        document.getElementById("playPauseBtn").textContent = "▶";
+      }
+      showControlsTemporarily();
+    }
+
+    function skipTime(sec, e) {
+      if (e) e.stopPropagation();
+      video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + sec));
+      showControlsTemporarily();
+    }
+
+    function toggleAspectMenu(e) {
+      if (e) e.stopPropagation();
+      aspectMenu.classList.toggle("open");
+      clearTimeout(hideTimer);
+    }
+
+    function setAspect(modeClass) {
+      cinemaBox.classList.remove("fit-contain", "fit-cover", "fit-fill");
+      cinemaBox.classList.add(modeClass);
+
+      document.querySelectorAll(".aspect-option").forEach(opt => {
+        opt.classList.remove("selected");
+        opt.querySelector(".check").textContent = "";
+      });
+      const activeOpt = document.getElementById("opt-" + modeClass);
+      if (activeOpt) {
+        activeOpt.classList.add("selected");
+        activeOpt.querySelector(".check").textContent = "✓";
+      }
+      aspectMenu.classList.remove("open");
+      showControlsTemporarily();
+    }
+
+    function toggleLock(e) {
+      if (e) e.stopPropagation();
+      isLocked = !isLocked;
+      aspectMenu.classList.remove("open");
+      if (isLocked) {
+        overlay.classList.add("hidden");
+        document.getElementById("unlockBtn").style.display = "block";
+      } else {
+        document.getElementById("unlockBtn").style.display = "none";
+        overlay.classList.remove("hidden");
+        showControlsTemporarily();
+      }
+    }
+
+    function handleBoxClick(e) {
+      if (isLocked) {
+        const uBtn = document.getElementById("unlockBtn");
+        uBtn.style.display = uBtn.style.display === "none" ? "block" : "none";
+        return;
+      }
+      if (aspectMenu.classList.contains("open")) {
+        aspectMenu.classList.remove("open");
+        return;
+      }
+      if (overlay.classList.contains("hidden")) {
+        showControlsTemporarily();
+      } else {
         overlay.classList.add("hidden");
       }
-    }, 4000);
-  }
-
-  function formatTime(sec) {
-    if (!sec || isNaN(sec)) return "00:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-  }
-
-  video.addEventListener("timeupdate", () => {
-    document.getElementById("currTime").textContent = formatTime(video.currentTime);
-    document.getElementById("durTime").textContent = formatTime(video.duration);
-    if (video.duration) {
-      document.getElementById("seekSlider").value = (video.currentTime / video.duration) * 100;
     }
-  });
 
-  video.addEventListener("ended", () => {
-    if (isPlayingIntro) {
-      skipIntro();
-    } else {
-      nextEpisode();
+    function showControlsTemporarily() {
+      if (isLocked) return;
+      overlay.classList.remove("hidden");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (!video.paused && !aspectMenu.classList.contains("open")) {
+          overlay.classList.add("hidden");
+        }
+      }, 4000);
     }
-  });
 
-  document.addEventListener("keydown", (e) => {
-    if (!cinemaBox.classList.contains("open")) return;
-    if (e.key === "ArrowRight") skipTime(10, e);
-    else if (e.key === "ArrowLeft") skipTime(-10, e);
-    else if (e.key === "Enter" || e.key === " ") togglePlay(e);
-    else if (e.key === "Escape" || e.key === "Backspace") exitCinemaPlayer(e);
-  });
-
-  function seekVideo(val) {
-    if (video.duration) {
-      video.currentTime = (val / 100) * video.duration;
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     }
-  }
 
-  updateUserHeader();
-  buildHomePage();
-</script>
+    video.addEventListener("timeupdate", () => {
+      document.getElementById("currTime").textContent = formatTime(video.currentTime);
+      document.getElementById("durTime").textContent = formatTime(video.duration);
+      if (video.duration) {
+        document.getElementById("seekSlider").value = (video.currentTime / video.duration) * 100;
+      }
+    });
+
+    video.addEventListener("ended", () => {
+      if (isPlayingIntro) {
+        skipIntro();
+      } else {
+        nextEpisode();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!cinemaBox.classList.contains("open")) return;
+      if (e.key === "ArrowRight") skipTime(10, e);
+      else if (e.key === "ArrowLeft") skipTime(-10, e);
+      else if (e.key === "Enter" || e.key === " ") togglePlay(e);
+      else if (e.key === "Escape" || e.key === "Backspace") exitCinemaPlayer(e);
+    });
+
+    function seekVideo(val) {
+      if (video.duration) {
+        video.currentTime = (val / 100) * video.duration;
+      }
+    }
+
+    updateUserHeader();
+    buildHomePage();
+  </script>
 </body>
 </html>
